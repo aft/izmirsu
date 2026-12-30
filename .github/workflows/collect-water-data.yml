@@ -4,7 +4,7 @@ on:
   schedule:
     # Run on the 1st and 15th of each month at 03:17 UTC. Twice a month, because these
     # commits also stop GitHub from disabling the scheduled workflows after 60 idle days.
-    - cron: '17 3 1,15 * *'
+    - cron: '18 3 1,15 * *'
   workflow_dispatch: # Allow manual trigger
 
 permissions:
