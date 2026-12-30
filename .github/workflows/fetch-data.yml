@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
   # Hourly schedule. GitHub turns schedules off after 60 days without a commit;
   # the commits made by collect-water-data.yml keep this one alive.
+  # Not on the hour, when GitHub is busiest and may delay or drop scheduled runs.
   schedule:
-    - cron: '0 * * * *'
+    - cron: '23 * * * *'
 
 permissions:
   contents: read
