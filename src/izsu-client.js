@@ -74,8 +74,9 @@ async function getIzsu(path, params = {}) {
  * outages are published there but not in the open data API.
  * @param {string} page - Path below /bilgi-merkezi
  * @param {string} key - Property name of the value inside the page data
+ * @param {RegExp} [emptyText] - Notice shown in place of the value when there are no records
  */
-async function getFromSite(page, key) {
+async function getFromSite(page, key, emptyText) {
     const response = await fetch(`${IZSU_SITE}/${page}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!response.ok) throw new Error(`${page}: HTTP ${response.status}`);
     const html = await response.text();
@@ -88,7 +89,10 @@ async function getFromSite(page, key) {
     }
 
     const start = text.indexOf(`"${key}":`);
-    if (start === -1) throw new Error(`${page}: "${key}" not found, the page may have changed`);
+    if (start === -1) {
+        if (emptyText?.test(text)) return [];
+        throw new Error(`${page}: "${key}" not found, the page may have changed`);
+    }
     return JSON.parse(readJsonValue(text, start + key.length + 3));
 }
 

@@ -237,8 +237,10 @@ async function getWeeklyAnalysis(previous) {
 /** Current faults and planned maintenance, in the old `arizakaynaklisukesintileri` shape. */
 async function getOutages() {
     const page = 'ariza-ve-bakim-bilgisi-sorgulama';
-    const faults = await izsu.getFromSite(page, 'waterOutageData');
-    const planned = await izsu.getFromSite(page, 'plannedWaterOutageData');
+    const faults = await izsu.getFromSite(page, 'waterOutageData', /Arıza[^"]*bulunmamaktadır/i);
+    // Without planned maintenance the page has "Bakım bilgisi bulunmamaktadır." instead of the data
+    const planned = await optional('Planned outages', [],
+        () => izsu.getFromSite(page, 'plannedWaterOutageData', /Bakım bilgisi bulunmamaktadır/i));
     return [
         ...faults.map(o => ({
             IlceAdi: o.ilceAdi,
