@@ -20,18 +20,19 @@ Izmir Su ve Kanalizasyon Idaresi (IZSU) acik verilerini goruntuleyen veri görse
 
 ## Kullanilan API'ler
 
-Tum veriler [Izmir Buyuksehir Belediyesi Acik Veri Portali](https://openapi.izmir.bel.tr) uzerinden alinmaktadir.
+Veriler [Izmir Buyuksehir Belediyesi Acik Veri API](https://acikveriwapi.izmir.bel.tr/docs/#izsu-api) uzerinden saatlik olarak alinir (`src/fetch-izsu-data.js`).
 
 | Endpoint | Aciklama |
 |----------|----------|
-| `/api/izsu/barajdurum` | Baraj doluluk oranlari |
-| `/api/izsu/barajvekuyular` | Baraj ve kuyu konumlari |
-| `/api/izsu/gunluksuuretimi` | Gunluk su uretimi |
-| `/api/izsu/suuretiminindagilimi` | Aylik uretim dagilimi |
-| `/api/izsu/arizakaynaklisukesintileri` | Su kesintileri |
-| `/api/izsu/haftaliksuanalizleri` | Haftalik su analizleri |
-| `/api/izsu/cevreilcesuanalizleri` | Ilce su analizleri |
-| `/api/izsu/barajsukaliteraporlari` | Baraj su kalitesi |
+| `/AcikVeriIzsuApi/DamWaterStatus` | Baraj doluluk oranlari |
+| `/AcikVeriIzsuApi/DamWellFacility` | Baraj, kuyu ve tesis listesi |
+| `/AcikVeriIzsuApi/WaterProductionDaily` | Gunluk su uretimi |
+| `/AcikVeriIzsuApi/WaterProductionMonthly` | Aylik uretim dagilimi |
+| `/AcikVeriIzsuApi/Analysis/DistrictPointList` | Ilce olcum noktalari |
+| `/AcikVeriIzsuApi/Analysis/AnalysisDistrictResult` | Ilce su analizleri |
+| `/AcikVeriIzsuApi/WaterQualityAnalysisReport/WithTypeList` | Baraj su kalitesi |
+
+Su kesintileri ve haftalik su analizleri yeni API'de yoktur. Kesintiler eski servisten (`openapi.izmir.bel.tr`) alinmaya calisilir, haftalik analizlerde son yayinlanan veri gosterilir.
 
 ## Bagimliliklar
 

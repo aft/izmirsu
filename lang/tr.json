@@ -62,7 +62,7 @@
     "unknown": "Bilinmiyor",
     "totalWaterStatus": "Toplam Su Durumu",
     "damFillRates": "Baraj Doluluk Oranları",
-    "weeklyTrend": "Haftalık Su Seviyesi Trendi"
+    "weeklyTrend": "Aylık Su Seviyesi Trendi"
   },
   "production": {
     "title": "Su Üretimi",
@@ -182,6 +182,7 @@
     "productionDataNotFound": "ünlük üretim verisi bulunamadı",
     "tableDataNotFound": "Tablo verisi bulunamadı",
     "outageNotFound": "Kesinti bulunamadı",
+    "outageDataError": "Kesinti verisi şu anda alınamıyor: İZSU açık veri servisi yanıt vermiyor",
     "weeklyAnalysisError": "Haftalık analiz verisi yüklenemedi",
     "weeklyAnalysisNotFound": "Haftalık analiz verisi bulunamadı",
     "districtAnalysisError": "İlçe analiz verisi yüklenemedi",

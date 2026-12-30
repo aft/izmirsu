@@ -62,7 +62,7 @@
     "unknown": "Unknown",
     "totalWaterStatus": "Total Water Status",
     "damFillRates": "Dam Fill Rates",
-    "weeklyTrend": "Weekly Water Level Trend"
+    "weeklyTrend": "Monthly Water Level Trend"
   },
   "production": {
     "title": "Water Production",
@@ -182,6 +182,7 @@
     "productionDataNotFound": "Daily production data not found",
     "tableDataNotFound": "Table data not found",
     "outageNotFound": "No outages found",
+    "outageDataError": "Outage data is currently unavailable: the IZSU open data service is not responding",
     "weeklyAnalysisError": "Could not load weekly analysis data",
     "weeklyAnalysisNotFound": "Weekly analysis data not found",
     "districtAnalysisError": "Could not load district analysis data",

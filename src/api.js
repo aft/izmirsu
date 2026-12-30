@@ -188,8 +188,10 @@ const API = (function() {
      * Fetch all data concurrently
      */
     async function fetchAll(forceRefresh = false) {
-        // Pre-fetch gist data once
-        await fetchFromGist();
+        // Pre-fetch gist data once. When it loads, always use it: the local cache is
+        // only a fallback for when the gist cannot be reached.
+        const gist = await fetchFromGist();
+        if (gist) forceRefresh = true;
 
         const results = await Promise.allSettled([
             getOutages(forceRefresh),
@@ -211,7 +213,7 @@ const API = (function() {
 
         return {
             outages: extract(results[0], []).data,
-            outagesError: extract(results[0], []).error,
+            outagesError: gist?.endpoints?.arizakaynaklisukesintileri?.error || extract(results[0], []).error,
             damsWells: extract(results[1], []).data,
             damsWellsError: extract(results[1], []).error,
             damStatus: extract(results[2], []).data,

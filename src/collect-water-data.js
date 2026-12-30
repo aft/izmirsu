@@ -1,100 +1,53 @@
 /**
  * Monthly Water Data Collection Script
- * Fetches current dam/well water levels and appends to historical JSON
- * Run by GitHub Actions on the 1st of each month at 00:00 UTC
+ * Rebuilds data/history.json with the dam levels on the first recorded day
+ * of each of the last 24 months. The API serves past days too, so a missed
+ * run leaves no gap: the next one fills it in.
  * Cem Baspinar - MIT License
  */
 
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
+const izsu = require('./izsu-client');
 
-const API_BASE = 'https://openapi.izmir.bel.tr/api/izsu';
 const HISTORY_FILE = path.join(__dirname, '..', 'data', 'history.json');
-
-// Skip SSL verification (IZSU cert is expired)
-const agent = new https.Agent({ rejectUnauthorized: false });
-
-async function fetchWithRetry(url, retries = 3) {
-    for (let i = 0; i < retries; i++) {
-        try {
-            const data = await new Promise((resolve, reject) => {
-                https.get(url, { agent }, (res) => {
-                    let body = '';
-                    res.on('data', chunk => body += chunk);
-                    res.on('end', () => {
-                        try {
-                            resolve(JSON.parse(body));
-                        } catch (e) {
-                            reject(new Error('JSON parse error'));
-                        }
-                    });
-                }).on('error', reject);
-            });
-
-            if (data && data.message === 'An unexpected error occurred') {
-                throw new Error('Server returned error in response body');
-            }
-
-            return data;
-        } catch (error) {
-            console.log(`Attempt ${i + 1} failed: ${error.message}`);
-            if (i < retries - 1) {
-                await new Promise(r => setTimeout(r, 2000 * (i + 1)));
-            }
-        }
-    }
-    throw new Error(`Failed after ${retries} attempts`);
-}
+const MONTHS = 24;
 
 async function collectData() {
-    const today = new Date().toISOString().split('T')[0];
-    console.log(`Collecting water data for ${today}...`);
+    const now = new Date();
+    const firstMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - MONTHS + 1, 1));
+    const from = firstMonth.toISOString().slice(0, 10);
 
-    // Fetch dam status
-    const damStatus = await fetchWithRetry(`${API_BASE}/barajdurum`);
-    console.log(`Fetched ${damStatus.length} dam records`);
-
-    // Fetch daily production
-    const dailyProduction = await fetchWithRetry(`${API_BASE}/gunluksuuretimi`);
-    console.log('Fetched daily production data');
-
-    // Load existing history
-    let history = { entries: [], lastUpdated: null };
-    if (fs.existsSync(HISTORY_FILE)) {
-        const content = fs.readFileSync(HISTORY_FILE, 'utf8');
-        history = JSON.parse(content);
+    const facilities = await izsu.getFacilities();
+    const byDate = new Map();
+    for (let year = firstMonth.getUTCFullYear(); year <= now.getUTCFullYear(); year++) {
+        const { data } = await izsu.getIzsu('DamWaterStatus', { year });
+        for (const dam of izsu.toDamStatus(data || [], facilities)) {
+            const date = dam.DurumTarihi.slice(0, 10);
+            if (date < from) continue;
+            if (!byDate.has(date)) byDate.set(date, []);
+            byDate.get(date).push(dam);
+        }
     }
 
-    // Check if we already have data for today
-    const existingEntry = history.entries.find(e => e.date === today);
-    if (existingEntry) {
-        console.log(`Data for ${today} already exists, updating...`);
-        const index = history.entries.indexOf(existingEntry);
-        history.entries[index] = createEntry(today, damStatus, dailyProduction);
-    } else {
-        history.entries.push(createEntry(today, damStatus, dailyProduction));
+    const firstDays = new Map();
+    for (const date of [...byDate.keys()].sort()) {
+        const month = date.slice(0, 7);
+        if (!firstDays.has(month)) firstDays.set(month, date);
     }
+    if (!firstDays.size) throw new Error('No dam records found');
 
-    // Sort by date descending (newest first)
-    history.entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+    const dates = [...firstDays.values()].reverse(); // newest first
+    const entries = await izsu.mapLimit(dates, async date =>
+        createEntry(date, byDate.get(date), await izsu.getDailyProduction(facilities, date))
+    );
 
-    // Keep only last 24 months (2 years of monthly data)
-    if (history.entries.length > 24) {
-        history.entries = history.entries.slice(0, 24);
-    }
-
-    history.lastUpdated = new Date().toISOString();
-
-    // Ensure data directory exists
-    const dataDir = path.dirname(HISTORY_FILE);
-    if (!fs.existsSync(dataDir)) {
-        fs.mkdirSync(dataDir, { recursive: true });
-    }
-
-    // Write updated history
-    fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2));
-    console.log(`History updated with ${history.entries.length} entries`);
+    fs.writeFileSync(HISTORY_FILE, JSON.stringify({
+        entries,
+        lastUpdated: now.toISOString(),
+        note: 'This file is updated by GitHub Actions (collect-water-data.yml).'
+    }, null, 2) + '\n');
+    console.log(`History updated with ${entries.length} entries (${dates.at(-1)} - ${dates[0]})`);
 }
 
 function createEntry(date, damStatus, dailyProduction) {
@@ -111,21 +64,8 @@ function createEntry(date, damStatus, dailyProduction) {
     const totalMin = dams.reduce((sum, d) => sum + (d.minCapacity || 0), 0);
     const avgFillRate = dams.reduce((sum, d) => sum + (d.fillRate || 0), 0) / dams.length;
 
-    let production = null;
-    if (dailyProduction) {
-        production = {
-            date: dailyProduction.UretimTarihi,
-            total: dailyProduction.ToplamUretim,
-            sources: (dailyProduction.BarajKuyuUretimleri || []).map(p => ({
-                name: p.BarajKuyuAdi,
-                amount: p.UretimMiktari
-            }))
-        };
-    }
-
     return {
         date,
-        timestamp: new Date().toISOString(),
         summary: {
             totalCurrentVolume: totalCurrent,
             totalMaxCapacity: totalMax,
@@ -135,13 +75,20 @@ function createEntry(date, damStatus, dailyProduction) {
             averageFillRate: Math.round(avgFillRate * 10) / 10
         },
         dams,
-        production
+        production: dailyProduction && {
+            date: dailyProduction.UretimTarihi,
+            total: dailyProduction.BarajKuyuUretimleri.reduce((sum, p) => sum + p.UretimMiktari, 0),
+            sources: dailyProduction.BarajKuyuUretimleri.map(p => ({
+                name: p.BarajKuyuAdi,
+                amount: p.UretimMiktari
+            }))
+        }
     };
 }
 
 collectData()
     .then(() => console.log('Data collection complete'))
     .catch(err => {
-        console.error('Data collection failed:', err);
+        console.error('Data collection failed:', err.message);
         process.exit(1);
     });

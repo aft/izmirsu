@@ -19,18 +19,19 @@ A minimalist web application for visualizing Izmir Water and Sewerage Administra
 
 ## APIs Used
 
-All data is fetched from [Izmir Metropolitan Municipality Open Data Portal](https://openapi.izmir.bel.tr).
+Data is fetched hourly from the [Izmir Metropolitan Municipality Open Data API](https://acikveriwapi.izmir.bel.tr/docs/#izsu-api) (`src/fetch-izsu-data.js`).
 
 | Endpoint | Description |
-|----------|-------------|
-| `/api/izsu/barajdurum` | Dam fill rates |
-| `/api/izsu/barajvekuyular` | Dam and well locations |
-| `/api/izsu/gunluksuuretimi` | Daily water production |
-| `/api/izsu/suuretiminindagilimi` | Monthly production distribution |
-| `/api/izsu/arizakaynaklisukesintileri` | Water outages |
-| `/api/izsu/haftaliksuanalizleri` | Weekly water analysis |
-| `/api/izsu/cevreilcesuanalizleri` | District water analysis |
-| `/api/izsu/barajsukaliteraporlari` | Dam water quality |
+|----------|----------|
+| `/AcikVeriIzsuApi/DamWaterStatus` | Dam fill rates |
+| `/AcikVeriIzsuApi/DamWellFacility` | Dam, well and facility list |
+| `/AcikVeriIzsuApi/WaterProductionDaily` | Daily water production |
+| `/AcikVeriIzsuApi/WaterProductionMonthly` | Monthly production distribution |
+| `/AcikVeriIzsuApi/Analysis/DistrictPointList` | District measurement points |
+| `/AcikVeriIzsuApi/Analysis/AnalysisDistrictResult` | District water analysis |
+| `/AcikVeriIzsuApi/WaterQualityAnalysisReport/WithTypeList` | Dam water quality |
+
+Water outages and weekly water analyses are not part of the new API. Outages are still requested from the old service (`openapi.izmir.bel.tr`); for weekly analyses the last published data is shown.
 
 ## Dependencies
 

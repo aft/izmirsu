@@ -1,21 +1,1098 @@
 {
   "entries": [
     {
-      "date": "2025-12-23",
-      "timestamp": "2025-12-23T17:27:10.717Z",
+      "date": "2026-12-01",
       "summary": {
-        "totalCurrentVolume": 115635000,
-        "totalMaxCapacity": 967884000,
-        "totalMinCapacity": 48146000,
-        "usableWater": 67489000,
-        "usableCapacity": 919738000,
-        "averageFillRate": 9
+        "totalCurrentVolume": 284687000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 248575000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 43.5
       },
       "dams": [
         {
           "name": "Tahtalı Barajı",
-          "fillRate": 0.31,
-          "currentVolume": 20500000,
+          "fillRate": 39.47,
+          "currentVolume": 132904000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 33.77,
+          "currentVolume": 2711000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 64.86,
+          "currentVolume": 5328000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 27.28,
+          "currentVolume": 134934000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 51.94,
+          "currentVolume": 8810000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-12-01T00:00:00",
+        "total": 633940,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 231300
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 17280
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 70500
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 56200
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 59716
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 2623
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 688
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 100833
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 94800
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "summary": {
+        "totalCurrentVolume": 293714000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 257602000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 43.8
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 41.24,
+          "currentVolume": 137984000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 38.6,
+          "currentVolume": 3079000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 61.12,
+          "currentVolume": 5043000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 28.24,
+          "currentVolume": 139150000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 49.74,
+          "currentVolume": 8458000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-11-01T00:00:00",
+        "total": 670256,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 197300
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 23760
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 54600
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 95328
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3162
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 518
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 185588
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 110000
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "summary": {
+        "totalCurrentVolume": 310369000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 274257000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 47
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 43.86,
+          "currentVolume": 145498000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 49.51,
+          "currentVolume": 3911000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 61.74,
+          "currentVolume": 5090000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 30.12,
+          "currentVolume": 147396000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 49.84,
+          "currentVolume": 8474000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-10-01T00:00:00",
+        "total": 705473,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 181500
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 33840
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 31200
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 87523
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3030
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 615
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 264765
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 103000
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "summary": {
+        "totalCurrentVolume": 331554000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 295442000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 53.2
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 47.07,
+          "currentVolume": 154706000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 61.45,
+          "currentVolume": 4821000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 72.41,
+          "currentVolume": 5905000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 32.36,
+          "currentVolume": 157200000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 52.64,
+          "currentVolume": 8922000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-09-01T00:00:00",
+        "total": 728432,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 204600
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 33660
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 29600
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 89683
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3240
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 634
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 263915
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 103100
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-08-01",
+      "summary": {
+        "totalCurrentVolume": 355538000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 319426000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 59
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 50.05,
+          "currentVolume": 163278000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 71.6,
+          "currentVolume": 5594000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 79.61,
+          "currentVolume": 6455000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 35.37,
+          "currentVolume": 170376000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 58.34,
+          "currentVolume": 9835000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-08-01T00:00:00",
+        "total": 751158,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 149000
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 7560
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 70400
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 120351
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3150
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 793
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 251404
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 148500
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-07-01",
+      "summary": {
+        "totalCurrentVolume": 382316000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 346204000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 65.5
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 52.34,
+          "currentVolume": 169840000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 81.87,
+          "currentVolume": 6377000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 87.73,
+          "currentVolume": 7075000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 39.37,
+          "currentVolume": 187914000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 66.31,
+          "currentVolume": 11110000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-07-01T00:00:00",
+        "total": 750806,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 141100
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 25020
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 52000
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 122966
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 4260
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 766
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 252994
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 151700
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "summary": {
+        "totalCurrentVolume": 398818000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 362706000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 71.5
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 54.37,
+          "currentVolume": 175661000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 91.18,
+          "currentVolume": 7087000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 97.55,
+          "currentVolume": 7825000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 41.22,
+          "currentVolume": 196005000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 73.38,
+          "currentVolume": 12240000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-06-01T00:00:00",
+        "total": 710678,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 111200
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 24840
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 64900
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 64900
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 117244
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 4140
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 729
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 173625
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 149100
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-05-01",
+      "summary": {
+        "totalCurrentVolume": 401491000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 365379000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 74.1
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 54.29,
+          "currentVolume": 175449000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 97.57,
+          "currentVolume": 7574000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 97.96,
+          "currentVolume": 7856000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 41.56,
+          "currentVolume": 197484000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 78.93,
+          "currentVolume": 13128000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-05-01T00:00:00",
+        "total": 626418,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 88900
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 7560
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 3260
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 55100
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 32000
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 102643
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 2882
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 173673
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 160400
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-04-01",
+      "summary": {
+        "totalCurrentVolume": 337206000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 301094000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 65.5
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 43.79,
+          "currentVolume": 145287000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 81.74,
+          "currentVolume": 6367000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 100,
+          "currentVolume": 8012000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 34.42,
+          "currentVolume": 166200000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 67.75,
+          "currentVolume": 11340000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-04-01T00:00:00",
+        "total": 612453,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 82300
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 21600
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 24480
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 46400
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 32100
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 119059
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3179
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 148235
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 135100
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-03-01",
+      "summary": {
+        "totalCurrentVolume": 293886000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 257774000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 65.5
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 38.7,
+          "currentVolume": 130682000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 88.83,
+          "currentVolume": 6908000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 100,
+          "currentVolume": 8012000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 27.57,
+          "currentVolume": 136236000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 72.18,
+          "currentVolume": 12048000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-03-01T00:00:00",
+        "total": 656533,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 126900
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 56900
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 65900
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 127443
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 2479
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3860
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 114851
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 158200
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-02-01",
+      "summary": {
+        "totalCurrentVolume": 65469000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 29357000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 14.6
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 6.13,
+          "currentVolume": 37200000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 26.54,
+          "currentVolume": 2160000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 11.73,
+          "currentVolume": 1343000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 1,
+          "currentVolume": 19886000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 27.38,
+          "currentVolume": 4880000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2026-02-01T00:00:00",
+        "total": 657929,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 80400
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 46350
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 49000
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 60100
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 127881
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 1949
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3150
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 142699
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 146400
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-01-01",
+      "summary": {
+        "totalCurrentVolume": 37568000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 1456000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 1.9
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 0.14,
+          "currentVolume": 20014000,
           "maxCapacity": 306650000,
           "minCapacity": 19600000
         },
@@ -24,88 +1101,997 @@
           "fillRate": 0,
           "currentVolume": 211000,
           "maxCapacity": 7759000,
-          "minCapacity": 211000
+          "minCapacity": 137000
         },
         {
           "name": "Ürkmez Barajı",
-          "fillRate": 5.95,
-          "currentVolume": 866000,
-          "maxCapacity": 8625000,
+          "fillRate": 7.13,
+          "currentVolume": 963000,
+          "maxCapacity": 8012000,
           "minCapacity": 375000
-        },
-        {
-          "name": "Güzelhisar Barajı",
-          "fillRate": 45.87,
-          "currentVolume": 77738000,
-          "maxCapacity": 155350000,
-          "minCapacity": 11960000
         },
         {
           "name": "Gördes Barajı",
           "fillRate": 0,
           "currentVolume": 15500000,
-          "maxCapacity": 473000000,
+          "maxCapacity": 453380000,
           "minCapacity": 15500000
         },
         {
           "name": "Alaçatı Kutlu Aktaş Barajı",
-          "fillRate": 2,
-          "currentVolume": 820000,
+          "fillRate": 2.38,
+          "currentVolume": 880000,
           "maxCapacity": 16500000,
           "minCapacity": 500000
         }
       ],
       "production": {
-        "date": "2025-12-22T00:00:00",
+        "date": "2026-01-01T00:00:00",
+        "total": 619230,
         "sources": [
           {
-            "name": "Sarıkız Kuyuları",
-            "amount": 53900
-          },
-          {
-            "name": "Göksu Kuyuları",
-            "amount": 159600
-          },
-          {
-            "name": "Menemen - Çavuşköy Kuyuları",
-            "amount": 65000
-          },
-          {
-            "name": "Halkapınar Kuyuları",
-            "amount": 129876
-          },
-          {
-            "name": "Pınarbaşı Kuyuları",
-            "amount": 1948
-          },
-          {
-            "name": "Buca ve Sarnıç Kuyuları",
-            "amount": 3751
-          },
-          {
-            "name": "Karaçam Göleti",
-            "amount": 0
-          },
-          {
-            "name": "Güzelhisar Barajı",
-            "amount": 51480
+            "name": "Tahtalı Barajı",
+            "amount": 55100
           },
           {
             "name": "Balçova Barajı",
             "amount": 0
           },
           {
+            "name": "Güzelhisar Barajı",
+            "amount": 54480
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 51900
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 64100
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 125351
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 1633
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3330
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 100236
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 163100
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-12-01",
+      "summary": {
+        "totalCurrentVolume": 39770000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 3658000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 1.2
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 1.08,
+          "currentVolume": 22696000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 0,
+          "currentVolume": 211000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 4.15,
+          "currentVolume": 717000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 0,
+          "currentVolume": 15500000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 0.91,
+          "currentVolume": 646000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-12-01T00:00:00",
+        "total": 647165,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 42900
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 57420
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 75500
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 63800
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 128267
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 2056
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 4124
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 144398
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 128700
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-11-01",
+      "summary": {
+        "totalCurrentVolume": 41467000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 5355000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 1.1
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 1.73,
+          "currentVolume": 24568000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 0,
+          "currentVolume": 211000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 3.7,
+          "currentVolume": 680000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 0,
+          "currentVolume": 15500000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 0.05,
+          "currentVolume": 508000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": null
+    },
+    {
+      "date": "2025-10-01",
+      "summary": {
+        "totalCurrentVolume": 46683000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 10571000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 2.3
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 3.47,
+          "currentVolume": 29550000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 5.04,
+          "currentVolume": 521000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 2.7,
+          "currentVolume": 598000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 0,
+          "currentVolume": 15500000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 0.09,
+          "currentVolume": 514000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-10-01T00:00:00",
+        "total": 616301,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 157600
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 16500
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 51566
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 55400
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 56500
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 132454
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 2430
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3725
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 426
+          },
+          {
             "name": "Gördes Barajı",
             "amount": 0
           },
           {
+            "name": "Göksu Kuyuları",
+            "amount": 139700
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-09-01",
+      "summary": {
+        "totalCurrentVolume": 54243000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 18131000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 5.7
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 5.67,
+          "currentVolume": 35880000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 16.14,
+          "currentVolume": 1367000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 6.28,
+          "currentVolume": 893000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 0,
+          "currentVolume": 15500000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 0.64,
+          "currentVolume": 603000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-09-01T00:00:00",
+        "total": 665789,
+        "sources": [
+          {
             "name": "Tahtalı Barajı",
-            "amount": 129300
+            "amount": 246900
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 28890
+          },
+          {
+            "name": "Güzelhisar Barajı",
+            "amount": 51371
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 51100
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 58800
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 87360
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 3625
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 4470
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 873
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 132400
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-08-01",
+      "summary": {
+        "totalCurrentVolume": 65106000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 28994000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 10.6
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 8.47,
+          "currentVolume": 43913000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 29.95,
+          "currentVolume": 2420000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 11.04,
+          "currentVolume": 1286000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 0.23,
+          "currentVolume": 16487000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 3.13,
+          "currentVolume": 1000000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": null
+    },
+    {
+      "date": "2025-07-01",
+      "summary": {
+        "totalCurrentVolume": 85389000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 49277000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 16.6
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 11.95,
+          "currentVolume": 53900000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 41.33,
+          "currentVolume": 3287000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 19.09,
+          "currentVolume": 1950000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 2.03,
+          "currentVolume": 24400000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 8.45,
+          "currentVolume": 1852000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-07-01T00:00:00",
+        "total": 732565,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 156400
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 10260
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 58000
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 67900
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 99960
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 3794
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 4230
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 773
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 178748
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 152500
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-06-01",
+      "summary": {
+        "totalCurrentVolume": 104090000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 67978000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 19.7
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 14.31,
+          "currentVolume": 60690000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 43.03,
+          "currentVolume": 3417000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 24.75,
+          "currentVolume": 2417000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 3.78,
+          "currentVolume": 35040000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 12.66,
+          "currentVolume": 2526000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-06-01T00:00:00",
+        "total": 676691,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 106600
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 64500
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 62200
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 110200
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 3124
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3630
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 688
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 180249
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 145500
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-05-01",
+      "summary": {
+        "totalCurrentVolume": 114996000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 78884000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 21.3
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 15.51,
+          "currentVolume": 64120000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 42.48,
+          "currentVolume": 3375000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 26.42,
+          "currentVolume": 2555000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 5.33,
+          "currentVolume": 41780000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 16.66,
+          "currentVolume": 3166000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-05-01T00:00:00",
+        "total": 627407,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 79200
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 59800
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 57100
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 103840
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3060
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 199707
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 124700
+          }
+        ]
+      }
+    },
+    {
+      "date": "2025-04-01",
+      "summary": {
+        "totalCurrentVolume": 113546000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 77434000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 20.7
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 15.22,
+          "currentVolume": 63280000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 39.52,
+          "currentVolume": 3149000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 26.9,
+          "currentVolume": 2594000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 5.23,
+          "currentVolume": 41325000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 16.86,
+          "currentVolume": 3198000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": null
+    },
+    {
+      "date": "2025-03-01",
+      "summary": {
+        "totalCurrentVolume": 118941000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 82829000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 21.2
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 15.78,
+          "currentVolume": 64890000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 37.19,
+          "currentVolume": 2972000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 27.13,
+          "currentVolume": 2613000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 6.02,
+          "currentVolume": 44772000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 19.96,
+          "currentVolume": 3694000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": null
+    },
+    {
+      "date": "2025-02-01",
+      "summary": {
+        "totalCurrentVolume": 116982000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 80870000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 20.6
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 15.05,
+          "currentVolume": 62790000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 33.23,
+          "currentVolume": 2670000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 27.16,
+          "currentVolume": 2616000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 6.07,
+          "currentVolume": 44988000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 21.36,
+          "currentVolume": 3918000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": null
+    },
+    {
+      "date": "2025-01-01",
+      "summary": {
+        "totalCurrentVolume": 92187000,
+        "totalMaxCapacity": 792301000,
+        "totalMinCapacity": 36112000,
+        "usableWater": 56075000,
+        "usableCapacity": 756189000,
+        "averageFillRate": 14.3
+      },
+      "dams": [
+        {
+          "name": "Tahtalı Barajı",
+          "fillRate": 12.11,
+          "currentVolume": 54367000,
+          "maxCapacity": 306650000,
+          "minCapacity": 19600000
+        },
+        {
+          "name": "Balçova Barajı",
+          "fillRate": 18.74,
+          "currentVolume": 1565000,
+          "maxCapacity": 7759000,
+          "minCapacity": 137000
+        },
+        {
+          "name": "Ürkmez Barajı",
+          "fillRate": 17.43,
+          "currentVolume": 1813000,
+          "maxCapacity": 8012000,
+          "minCapacity": 375000
+        },
+        {
+          "name": "Gördes Barajı",
+          "fillRate": 2.78,
+          "currentVolume": 30700000,
+          "maxCapacity": 453380000,
+          "minCapacity": 15500000
+        },
+        {
+          "name": "Alaçatı Kutlu Aktaş Barajı",
+          "fillRate": 20.26,
+          "currentVolume": 3742000,
+          "maxCapacity": 16500000,
+          "minCapacity": 500000
+        }
+      ],
+      "production": {
+        "date": "2025-01-01T00:00:00",
+        "total": 642252,
+        "sources": [
+          {
+            "name": "Tahtalı Barajı",
+            "amount": 206800
+          },
+          {
+            "name": "Balçova Barajı",
+            "amount": 0
+          },
+          {
+            "name": "Sarıkız Kuyuları",
+            "amount": 59800
+          },
+          {
+            "name": "Menemen - Çavuşköy Kuyuları",
+            "amount": 52832
+          },
+          {
+            "name": "Halkapınar Kuyuları",
+            "amount": 80160
+          },
+          {
+            "name": "Pınarbaşı Kuyuları",
+            "amount": 0
+          },
+          {
+            "name": "Buca ve Sarnıç Kuyuları",
+            "amount": 3116
+          },
+          {
+            "name": "Karaçam Göleti",
+            "amount": 0
+          },
+          {
+            "name": "Gördes Barajı",
+            "amount": 89444
+          },
+          {
+            "name": "Göksu Kuyuları",
+            "amount": 150100
           }
         ]
       }
     }
   ],
-  "lastUpdated": "2025-12-23T17:27:10.717Z",
-  "note": "This file is updated weekly by GitHub Actions. Run the workflow manually to populate initial data."
+  "lastUpdated": "2026-12-30T01:52:09.458Z",
+  "note": "This file is updated by GitHub Actions (collect-water-data.yml)."
 }

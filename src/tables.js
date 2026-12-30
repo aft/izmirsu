@@ -83,6 +83,12 @@ const Tables = (function() {
 
         renderOutageList(outages);
         Charts.createOutageDistrictChart(outages);
+
+        // An unreachable source must not look like "no outages"
+        if (data.outagesError) {
+            statsContainer.innerHTML = '';
+            document.getElementById('outageList').innerHTML = `<div class="empty-state"><p class="empty-state-text">${I18n.t('errors.outageDataError')}</p></div>`;
+        }
     }
 
     /**
@@ -362,7 +368,7 @@ const Tables = (function() {
                     <div class="analysis-card">
                         <div class="analysis-card-header">
                             <div class="analysis-card-title">${Utils.escapeHtml(district.IlceAdi)} - ${Utils.escapeHtml(point.Adres || I18n.t('dams.unknown'))}</div>
-                            <div class="analysis-card-date">${Utils.formatDate(district.AnalizTarihi)}</div>
+                            <div class="analysis-card-date">${Utils.formatDate(point.AnalizTarihi || district.AnalizTarihi)}</div>
                         </div>
                         <div class="analysis-params">
                             ${analyses.slice(0, 8).map(a => {
@@ -406,7 +412,7 @@ const Tables = (function() {
                 rows.push({
                     district: district.IlceAdi,
                     address: point.Adres,
-                    date: district.AnalizTarihi,
+                    date: point.AnalizTarihi || district.AnalizTarihi,
                     values: valueMap
                 });
             });
