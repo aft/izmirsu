@@ -16,6 +16,7 @@ const MapView = (function() {
     let sourceToggleState = {};
     let mapControlsInitialized = false;
     let locationsData = null;
+    let pendingBounds = null;
 
     // Izmir district center coordinates
     const DISTRICT_COORDS = {
@@ -343,7 +344,7 @@ const MapView = (function() {
                 });
 
                 popupContent += `<div style="margin-top: 8px; font-size: 10px; color: #666;">
-                    ${Utils.formatDate(district.AnalizTarihi)}
+                    ${Utils.formatDate(point.AnalizTarihi || district.AnalizTarihi)}
                 </div></div>`;
 
                 marker.bindPopup(popupContent);
@@ -610,8 +611,9 @@ const MapView = (function() {
 
             map = L.map('map').setView([38.4192, 27.1287], 9);
 
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            // Needs no API key. styles.css darkens the tiles to match the site.
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
                 maxZoom: 19
             }).addTo(map);
 
@@ -679,7 +681,9 @@ const MapView = (function() {
         }
 
         if (bounds.length > 0) {
-            map.fitBounds(bounds, { padding: [50, 50] });
+            // While the section is hidden the map has no size, and fitting would zoom all the way in
+            if (map.getSize().x > 0) map.fitBounds(bounds, { padding: [50, 50] });
+            else pendingBounds = bounds;
         }
     }
 
@@ -704,7 +708,13 @@ const MapView = (function() {
      */
     function invalidateSize() {
         if (map) {
-            setTimeout(() => map.invalidateSize(), 100);
+            setTimeout(() => {
+                map.invalidateSize();
+                if (pendingBounds) {
+                    map.fitBounds(pendingBounds, { padding: [50, 50] });
+                    pendingBounds = null;
+                }
+            }, 100);
         }
     }
 

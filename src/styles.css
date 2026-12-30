@@ -858,6 +858,11 @@ a:hover {
     font-family: var(--font-mono);
 }
 
+/* Dark version of the standard OpenStreetMap tiles */
+#map .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) grayscale(0.7) brightness(0.85);
+}
+
 .leaflet-popup-content-wrapper {
     background-color: var(--bg-elevated);
     color: var(--text-primary);
