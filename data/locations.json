@@ -122,11 +122,5 @@
       "lng": 27.12,
       "district": "Menemen"
     }
-  ],
-  "consumption": {
-    "dailyPerCapita": 215,
-    "population": 4500000,
-    "dailyTotal": 967500000,
-    "unit": "liters"
-  }
+  ]
 }

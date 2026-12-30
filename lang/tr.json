@@ -215,7 +215,7 @@
     "hours": "saat",
     "minutes": "dakika",
     "seconds": "saniye",
-    "based": "Günlük tüketim baz alınarak hesaplandı"
+    "based": "Son 12 ayda faturalanan suyun günlük ortalamasıyla hesaplanır. Yağışı, kayıp suyu ve kuyulardan gelen suyu hesaba katmaz."
   },
   "units": {
     "m3": "m3",
@@ -261,7 +261,7 @@
     "dailyTotal": "Günlük Toplam Üretim",
     "damProduction": "Baraj Üretimi",
     "wellProduction": "Kuyu Üretimi",
-    "dailyConsumption": "Günlük Tüketim (m3)",
+    "dailyConsumption": "Ortalama Günlük Tüketim (m3)",
     "avgFillRate": "Ortalama Doluluk Oranı (%)",
     "start": "Başlangıç",
     "affectedNeighborhoods": "Etkilenen Mahalleler",

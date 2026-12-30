@@ -7,9 +7,7 @@ const App = (function() {
     'use strict';
 
     let data = {};
-    let locationsData = null;
     let historyData = null;
-    let consumptionData = null;
 
     /**
      * Initialize application
@@ -24,12 +22,11 @@ const App = (function() {
         try {
             await Promise.all([
                 loadData(),
-                loadLocationsData(),
                 loadHistoryData()
             ]);
-            loadConsumptionData().catch(() => {});
             renderAll();
-            Consumption.load();
+            // The countdown needs the consumption, which arrives later
+            Consumption.load().then(renderCountdown);
             QualityHistory.load();
             UI.updateStatusBar();
         } catch (error) {
@@ -37,20 +34,6 @@ const App = (function() {
             UI.showToast(I18n.t('toast.loadError'), 'error');
         } finally {
             UI.showLoading(false);
-        }
-    }
-
-    /**
-     * Load locations data from JSON
-     */
-    async function loadLocationsData() {
-        try {
-            const response = await fetch('data/locations.json');
-            if (response.ok) {
-                locationsData = await response.json();
-            }
-        } catch (error) {
-            console.warn('Could not load locations data:', error);
         }
     }
 
@@ -66,28 +49,6 @@ const App = (function() {
         } catch (error) {
             console.warn('Could not load history data:', error);
         }
-    }
-
-    /**
-     * Load consumption data from Gist (via API)
-     */
-    async function loadConsumptionData() {
-        try {
-            const ckanData = await API.getConsumption();
-            if (ckanData && ckanData.total) {
-                consumptionData = {
-                    totalRecords: ckanData.total,
-                    dailyConsumption: locationsData?.consumption?.dailyTotal || 967500000
-                };
-                return;
-            }
-        } catch (error) {
-            console.warn('Failed to load consumption data:', error.message);
-        }
-
-        consumptionData = {
-            dailyConsumption: 967500000
-        };
     }
 
     /**
@@ -185,7 +146,7 @@ const App = (function() {
         }
 
         // Render water countdown
-        Countdown.render(damStatus, consumptionData);
+        renderCountdown();
 
         // Find max values from history
         const maxValues = getHistoricalMaxValues();
@@ -240,6 +201,13 @@ const App = (function() {
         Charts.createTotalWaterChart(damStatus);
         Charts.createDamFillRateChart(damStatus);
         renderHistoricalTrend();
+    }
+
+    /**
+     * Render the remaining water countdown
+     */
+    function renderCountdown() {
+        Countdown.render(data.damStatus || [], Consumption.getDailyAverage());
     }
 
     /**

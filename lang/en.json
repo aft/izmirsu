@@ -215,7 +215,7 @@
     "hours": "hours",
     "minutes": "minutes",
     "seconds": "seconds",
-    "based": "Calculated based on daily consumption"
+    "based": "Based on the average daily billed consumption of the last 12 months. Rain, water losses and water from wells are not taken into account."
   },
   "units": {
     "m3": "m3",
@@ -261,7 +261,7 @@
     "dailyTotal": "Daily Total Production",
     "damProduction": "Dam Production",
     "wellProduction": "Well Production",
-    "dailyConsumption": "Daily Consumption (m3)",
+    "dailyConsumption": "Average Daily Consumption (m3)",
     "avgFillRate": "Average Fill Rate (%)",
     "start": "Start",
     "affectedNeighborhoods": "Affected Neighborhoods",

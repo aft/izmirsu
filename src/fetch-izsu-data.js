@@ -20,8 +20,6 @@ const REFETCH_DAYS = 3;
 // The weekly analyses are a large page that changes once a week.
 const WEEKLY_REFETCH_MS = 12 * 60 * 60 * 1000;
 
-const CONSUMPTION_URL = 'https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=7a7485e5-2f04-4daf-9cc0-75ef1c24bc23&limit=0';
-
 const monthNumber = (year, month) => year * 12 + month - 1;
 
 // --- Gist -------------------------------------------------------------------
@@ -264,12 +262,6 @@ async function getOutages() {
     ];
 }
 
-async function getConsumption() {
-    const body = await izsu.getJson(CONSUMPTION_URL);
-    if (!body.success || !body.result) throw new Error('CKAN request was not successful');
-    return { total: body.result.total };
-}
-
 /** Run a non-essential step. On failure log it and use the fallback instead. */
 async function optional(name, fallback, step) {
     try {
@@ -309,9 +301,6 @@ async function build(previous) {
             barajsukaliteraporlari: await optional('Dam quality', old.barajsukaliteraporlari || { BarajAnalizleri: [] },
                 () => getDamQuality(facilities, old.barajsukaliteraporlari)),
             suuretiminindagilimi: [...official, ...toPartialMonths(pending)]
-        },
-        ckan: {
-            consumption: await optional('Consumption', previous.ckan?.consumption, getConsumption)
         },
         aggregatedMonthly: pending
     };

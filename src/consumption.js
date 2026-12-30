@@ -74,6 +74,21 @@ const Consumption = (function() {
         return Utils.formatLargeNumber(value).replace(/\.0+ /, ' ');
     }
 
+    /**
+     * Get the average daily consumption of the latest 12 months. A whole year, because
+     * consumption is almost half as high again in summer as in winter.
+     * @returns {number|null} m3 per day, or null when the data is not available
+     */
+    function getDailyAverage() {
+        const keys = Object.keys(months).slice(-12);
+        if (keys.length < 12) return null;
+        const days = keys.reduce((sum, key) => {
+            const [year, month] = key.split('-').map(Number);
+            return sum + new Date(year, month, 0).getDate();
+        }, 0);
+        return keys.reduce((sum, key) => sum + getTotal(key), 0) / days;
+    }
+
     function getPerSubscriber(amount, subscribers) {
         return subscribers >= MIN_SUBSCRIBERS ? Math.round(amount / subscribers * 10) / 10 : null;
     }
@@ -236,7 +251,8 @@ const Consumption = (function() {
     }
 
     return {
-        load
+        load,
+        getDailyAverage
     };
 })();
 

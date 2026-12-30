@@ -1404,6 +1404,12 @@ a:hover {
     border-top: 1px solid var(--border-color);
 }
 
+.countdown-note {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
 .countdown-detail {
     text-align: center;
 }

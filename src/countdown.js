@@ -13,11 +13,15 @@ const Countdown = (function() {
     /**
      * Render water countdown visualization
      * @param {Array} damStatus - Dam status data
-     * @param {Object} consumptionData - Consumption data
+     * @param {number|null} dailyConsumption - Average daily consumption in m3
      */
-    function render(damStatus, consumptionData) {
+    function render(damStatus, dailyConsumption) {
         const container = document.getElementById('waterCountdown');
         if (!container) return;
+
+        // Rather no countdown than one based on a made-up consumption
+        container.style.display = damStatus.length && dailyConsumption ? '' : 'none';
+        if (!damStatus.length || !dailyConsumption) return;
 
         const totalCurrent = damStatus.reduce((sum, d) => sum + (d.SuDurumu || 0), 0);
         const totalMin = damStatus.reduce((sum, d) => sum + (d.MinimumSuKapasitesi || 0), 0);
@@ -27,8 +31,6 @@ const Countdown = (function() {
         const usableCapacity = totalMax - totalMin;
         const fillPercentage = (usableWater / usableCapacity) * 100;
 
-        // Daily consumption in m3 (convert from liters)
-        const dailyConsumption = (consumptionData?.dailyConsumption || 967500000) / 1000;
         const consumptionPerSecond = dailyConsumption / 86400;
 
         // Store countdown data for live updates
@@ -71,6 +73,7 @@ const Countdown = (function() {
                     <div class="countdown-detail-label">m3/s</div>
                 </div>
             </div>
+            <p class="countdown-note">${I18n.t('countdown.based')}</p>
         `;
 
         startTicker();
