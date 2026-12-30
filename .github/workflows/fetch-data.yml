@@ -7,7 +7,7 @@ on:
   # the commits made by collect-water-data.yml keep this one alive.
   # Not on the hour, when GitHub is busiest and may delay or drop scheduled runs.
   schedule:
-    - cron: '23 * * * *'
+    - cron: '24 * * * *'
 
 permissions:
   contents: read
