@@ -36,7 +36,9 @@ Data is fetched hourly from the [Izmir Metropolitan Municipality Open Data API](
 
 Water outages and the weekly analyses of the central districts are not part of the API, so they are read from the pages of [izsu.gov.tr](https://www.izsu.gov.tr). If the structure of those pages changes, the site keeps the last weekly analyses and shows an error message for outages.
 
-Data collected twice a month into the `data/` folder:
+The workflows are started by scheduled tasks on more than one computer (`gh workflow run fetch-data.yml`). A run is skipped when the data is less than 45 minutes old; use the `force` option to run it anyway.
+
+Data collected weekly into the `data/` folder (skipped when less than 4 days old):
 
 | Script | File |
 |--------|------|

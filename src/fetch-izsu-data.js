@@ -17,6 +17,9 @@ const PRODUCTION_START_YEAR = 2009;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Recent days are fetched again on every run, since IZSU may still correct them.
 const REFETCH_DAYS = 3;
+// Several computers start this every hour as each other's backup. Younger data is left alone.
+// Clearly below an hour: a run that starts a few seconds early must not be skipped.
+const MIN_AGE_MS = 45 * 60 * 1000;
 // The weekly analyses are a large page that changes once a week.
 const WEEKLY_REFETCH_MS = 12 * 60 * 60 * 1000;
 
@@ -321,6 +324,12 @@ async function main() {
     }
 
     const previous = previousFile ? JSON.parse(fs.readFileSync(previousFile, 'utf8')) : out ? {} : await readGist();
+    const age = Date.now() - Date.parse(previous.timestamp);
+    if (!out && process.env.FORCE !== 'true' && age < MIN_AGE_MS) {
+        console.log(`Skipped: the data is only ${Math.round(age / 60000)} minutes old`);
+        return;
+    }
+
     const data = await build(previous);
 
     const last = data.endpoints.suuretiminindagilimi.at(-1);

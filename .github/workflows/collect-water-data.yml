@@ -5,14 +5,41 @@ on:
     # Run on the 1st and 15th of each month at 03:17 UTC. Twice a month, because these
     # commits also stop GitHub from disabling the scheduled workflows after 60 idle days.
     - cron: '18 3 1,15 * *'
-  workflow_dispatch: # Allow manual trigger
+  # Started every week by scheduled tasks on more than one computer, or by hand
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Collect even if the data is recent'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   actions: write
 
 jobs:
+  # Skips the collection when another trigger did it less than 4 days ago
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      stale: ${{ steps.age.outputs.stale }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Check the age of the data
+        id: age
+        run: |
+          # The oldest file counts, so that a source that failed is tried again
+          oldest=$(jq -rs 'map(.lastUpdated) | min' data/history.json data/quality-history.json data/consumption.json)
+          days=$(( ($(date +%s) - $(date -d "$oldest" +%s)) / 86400 ))
+          echo "Oldest data: $oldest ($days days old)"
+          if [ "$days" -ge 4 ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; fi
+
   collect-data:
+    needs: check
+    if: ${{ inputs.force || needs.check.outputs.stale == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

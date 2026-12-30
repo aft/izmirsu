@@ -37,7 +37,9 @@ Veriler [Izmir Buyuksehir Belediyesi Acik Veri API](https://acikveriwapi.izmir.b
 
 Su kesintileri ve merkez ilcelerin haftalik analizleri API'de yoktur, [izsu.gov.tr](https://www.izsu.gov.tr) sayfalarindan okunur. O sayfalarin yapisi degisirse haftalik analizlerde son alinan veri, kesintilerde hata mesaji gosterilir.
 
-Ayda iki kez toplanip `data/` klasorune yazilan veriler:
+Is akislarini birden fazla bilgisayardaki zamanlanmis gorevler baslatir (`gh workflow run fetch-data.yml`). Veri 45 dakikadan yeniyse calisma atlanir. Yine de calistirmak icin `force` secenegi kullanilir.
+
+Haftada bir toplanip `data/` klasorune yazilan veriler (4 gunden yeniyse atlanir):
 
 | Betik | Dosya |
 |-------|-------|

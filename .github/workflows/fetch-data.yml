@@ -1,8 +1,14 @@
 name: Fetch IZSU Data
 
 on:
-  # Manual trigger for testing
+  # Started every hour by scheduled tasks on more than one computer, or by hand.
+  # The script skips the run when the data is less than 45 minutes old.
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Fetch even if the data is recent'
+        type: boolean
+        default: false
   # Hourly schedule. GitHub turns schedules off after 60 days without a commit;
   # the commits made by collect-water-data.yml keep this one alive.
   # Not on the hour, when GitHub is busiest and may delay or drop scheduled runs.
@@ -30,6 +36,7 @@ jobs:
         env:
           GIST_ID: ${{ secrets.GIST_ID }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          FORCE: ${{ inputs.force }}
         run: node src/fetch-izsu-data.js
 
   # Fallback job: use self-hosted runner if primary fails
@@ -51,4 +58,5 @@ jobs:
         env:
           GIST_ID: ${{ secrets.GIST_ID }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          FORCE: ${{ inputs.force }}
         run: node src/fetch-izsu-data.js
