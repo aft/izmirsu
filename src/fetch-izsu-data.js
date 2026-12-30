@@ -10,8 +10,6 @@
  */
 
 const fs = require('fs');
-const { promisify } = require('util');
-const execFile = promisify(require('child_process').execFile);
 const izsu = require('./izsu-client');
 
 const GIST_FILE = 'izsu-data.json';
@@ -19,9 +17,9 @@ const PRODUCTION_START_YEAR = 2009;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Recent days are fetched again on every run, since IZSU may still correct them.
 const REFETCH_DAYS = 3;
+// The weekly analyses are a large page that changes once a week.
+const WEEKLY_REFETCH_MS = 12 * 60 * 60 * 1000;
 
-// Not part of the new API. The old service is kept as long as it answers.
-const OUTAGES_URL = 'https://openapi.izmir.bel.tr/api/izsu/arizakaynaklisukesintileri';
 const CONSUMPTION_URL = 'https://acikveri.bizizmir.com/api/3/action/datastore_search?resource_id=7a7485e5-2f04-4daf-9cc0-75ef1c24bc23&limit=0';
 
 const monthNumber = (year, month) => year * 12 + month - 1;
@@ -161,6 +159,7 @@ async function getDamQuality(facilities, previous) {
     // Dams whose reports are no longer listed keep their last (dated) report.
     const names = new Set(reports.map(r => r.BarajAdi));
     const archived = (previous?.BarajAnalizleri || []).filter(r => !names.has(r.BarajAdi));
+    archived.flatMap(r => r.Analizler).flatMap(a => a.AnalizElemanlari).forEach(e => { e.ParametreAdi = e.ParametreAdi.trim(); });
     return { BarajAnalizleri: [...reports, ...archived] };
 }
 
@@ -212,14 +211,57 @@ async function getDistrictAnalysis(previous) {
     return [...districts.values()].sort((a, b) => a.IlceAdi.localeCompare(b.IlceAdi, 'tr'));
 }
 
+/** Latest analysis of every point in the central districts, in the old `haftaliksuanalizleri` shape. */
+async function getWeeklyAnalysis(previous) {
+    if (Date.now() - Date.parse(previous?.AlinmaTarihi) < WEEKLY_REFETCH_MS) return previous;
+
+    const { data: points } = await izsu.getFromSite('analiz-sonuclari/haftalik-analiz-sonuclari', 'initialData');
+    if (!points?.length) throw new Error('no points');
+    return {
+        AlinmaTarihi: new Date().toISOString(),
+        TumAnalizler: points.filter(p => p.results?.length).map(p => ({
+            NoktaTanimi: p.pointName,
+            Enlem: p.latitude,
+            Boylam: p.longitude,
+            analizSonuclari: p.results.map(r => ({
+                ParametreAdi: r.parameterName,
+                Standart: r.parameterStandard,
+                ParametreDegeri: r.measurement,
+                Birim: r.parameterUnit,
+                SonucTarihi: `${r.date}T00:00:00`
+            }))
+        }))
+    };
+}
+
 // --- Other sources ----------------------------------------------------------------
 
-/** The old host answers 500 over HTTP/1.1, which is all fetch() speaks, hence curl. */
+/** Current faults and planned maintenance, in the old `arizakaynaklisukesintileri` shape. */
 async function getOutages() {
-    const { stdout } = await execFile('curl', ['-fsS', '--http2', '-m', '30', '-A', 'Mozilla/5.0', OUTAGES_URL]);
-    const outages = JSON.parse(stdout);
-    if (!Array.isArray(outages)) throw new Error('unexpected response');
-    return outages;
+    const page = 'ariza-ve-bakim-bilgisi-sorgulama';
+    const faults = await izsu.getFromSite(page, 'waterOutageData');
+    const planned = await izsu.getFromSite(page, 'plannedWaterOutageData');
+    return [
+        ...faults.map(o => ({
+            IlceAdi: o.ilceAdi,
+            Mahalleler: o.mahalleler,
+            Tip: o.tip,
+            Birim: o.birim,
+            Aciklama: o.aciklama,
+            KesintiSuresi: o.kesintiSuresi,
+            KesintiTarihi: o.kesintiTarihi,
+            ArizaGiderilmeTarihi: o.arizaGiderilmeTarihi
+        })),
+        ...planned.map(o => ({
+            IlceAdi: o.district?.name,
+            Mahalleler: o.neighborhoodNames,
+            Tip: o.name,
+            Aciklama: o.shortDescription,
+            KesintiTarihi: o.outageStartDate,
+            ArizaGiderilmeTarihi: o.outageEndDate,
+            Planli: true
+        }))
+    ];
 }
 
 async function getConsumption() {
@@ -260,8 +302,8 @@ async function build(previous) {
             gunluksuuretimi: daily,
             // Old outages must not be shown as current ones, so there is no fallback to previous data.
             arizakaynaklisukesintileri: await optional('Outages', { error: 'Source unavailable' }, getOutages),
-            // Retired by IZSU without a replacement: the last published (dated) analyses are kept.
-            haftaliksuanalizleri: old.haftaliksuanalizleri || { TumAnalizler: [] },
+            haftaliksuanalizleri: await optional('Weekly analysis', old.haftaliksuanalizleri || { TumAnalizler: [] },
+                () => getWeeklyAnalysis(old.haftaliksuanalizleri)),
             cevreilcesuanalizleri: await optional('District analysis', old.cevreilcesuanalizleri || [],
                 () => getDistrictAnalysis(old.cevreilcesuanalizleri)),
             barajsukaliteraporlari: await optional('Dam quality', old.barajsukaliteraporlari || { BarajAnalizleri: [] },

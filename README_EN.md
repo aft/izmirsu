@@ -7,8 +7,9 @@ A minimalist web application for visualizing Izmir Water and Sewerage Administra
 
 - **Dam Status**: Current fill rates, water levels and capacity information
 - **Water Production**: Daily and monthly production data, distribution by source
-- **Water Outages**: Fault-based outages, affected areas
-- **Water Quality Analysis**: Weekly, district-based and dam water quality reports
+- **Water Consumption**: Billed water by month, district, subscriber group and neighborhood
+- **Water Outages**: Outages caused by faults and planned work, affected areas
+- **Water Quality Analysis**: Latest analyses in the central and outer districts, dam reports, and dam water quality since 2009. Each value is compared with the limit published by IZSU.
 - **Dams and Wells**: Location information and interactive map
 
 ## Technical Features
@@ -30,8 +31,18 @@ Data is fetched hourly from the [Izmir Metropolitan Municipality Open Data API](
 | `/AcikVeriIzsuApi/Analysis/DistrictPointList` | District measurement points |
 | `/AcikVeriIzsuApi/Analysis/AnalysisDistrictResult` | District water analysis |
 | `/AcikVeriIzsuApi/WaterQualityAnalysisReport/WithTypeList` | Dam water quality |
+| `/AcikVeriIzsuApi/WaterQualityAnalysisReport/AnalysisDateList` | Dam analysis dates |
+| `/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/{year}/{month}` | Consumption by neighborhood |
 
-Water outages and weekly water analyses are not part of the new API. Outages are still requested from the old service (`openapi.izmir.bel.tr`); for weekly analyses the last published data is shown.
+Water outages and the weekly analyses of the central districts are not part of the API, so they are read from the pages of [izsu.gov.tr](https://www.izsu.gov.tr). If the structure of those pages changes, the site keeps the last weekly analyses and shows an error message for outages.
+
+Data collected twice a month into the `data/` folder:
+
+| Script | File |
+|--------|------|
+| `src/collect-water-data.js` | `data/history.json` (monthly fill rates) |
+| `src/collect-quality-history.js` | `data/quality-history.json` (dam water quality history) |
+| `src/collect-consumption.js` | `data/consumption.json` (consumption) |
 
 ## Dependencies
 

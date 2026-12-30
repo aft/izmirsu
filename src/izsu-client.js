@@ -7,9 +7,11 @@
  */
 
 const API_BASE = 'https://acikveriwapi.izmir.bel.tr/AcikVeriIzsuApi';
+const IZSU_SITE = 'https://www.izsu.gov.tr/bilgi-merkezi';
 const RETRY_COUNT = 3;
 const TIMEOUT_MS = 30000;
 const CONCURRENCY = 4;
+const RATE_LIMIT_WAIT_S = 30;
 
 const FACILITY_TYPES = { 0: 'Baraj', 1: 'Kuyu' };
 
@@ -36,19 +38,23 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
  * GET a JSON document, retrying on network errors and non-2xx responses.
  * The status check matters: retired endpoints answer 410 with a JSON body.
  */
-async function getJson(url, headers = {}) {
+async function getJson(url, headers = {}, timeoutMs = TIMEOUT_MS) {
     let lastError;
     for (let attempt = 1; attempt <= RETRY_COUNT; attempt++) {
+        let retryAfter = 0;
         try {
             const response = await fetch(url, {
                 headers: { accept: 'application/json', ...headers },
-                signal: AbortSignal.timeout(TIMEOUT_MS)
+                signal: AbortSignal.timeout(timeoutMs)
             });
+            if (response.status === 429) {
+                retryAfter = Number(response.headers.get('retry-after')) || RATE_LIMIT_WAIT_S;
+            }
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return await response.json();
         } catch (error) {
             lastError = error;
-            if (attempt < RETRY_COUNT) await sleep(1000 * attempt);
+            if (attempt < RETRY_COUNT) await sleep(1000 * (retryAfter || attempt));
         }
     }
     throw new Error(`${url}: ${lastError.message}`);
@@ -63,11 +69,50 @@ async function getIzsu(path, params = {}) {
     return body;
 }
 
+/**
+ * Read a JSON value embedded in a page of izsu.gov.tr. The weekly analyses and the
+ * outages are published there but not in the open data API.
+ * @param {string} page - Path below /bilgi-merkezi
+ * @param {string} key - Property name of the value inside the page data
+ */
+async function getFromSite(page, key) {
+    const response = await fetch(`${IZSU_SITE}/${page}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!response.ok) throw new Error(`${page}: HTTP ${response.status}`);
+    const html = await response.text();
+
+    // Next.js streams the page data as string chunks: self.__next_f.push([1,"..."])
+    let text = '';
+    for (const [, chunk] of html.matchAll(/self\.__next_f\.push\((\[.*?\])\)<\/script>/gs)) {
+        const [, part] = JSON.parse(chunk);
+        if (typeof part === 'string') text += part;
+    }
+
+    const start = text.indexOf(`"${key}":`);
+    if (start === -1) throw new Error(`${page}: "${key}" not found, the page may have changed`);
+    return JSON.parse(readJsonValue(text, start + key.length + 3));
+}
+
+/** Cut the object or array starting at the given position out of a longer text. */
+function readJsonValue(text, start) {
+    let depth = 0;
+    let inString = false;
+    for (let i = start; i < text.length; i++) {
+        const ch = text[i];
+        if (inString) {
+            if (ch === '\\') i++;
+            else if (ch === '"') inString = false;
+        } else if (ch === '"') inString = true;
+        else if (ch === '[' || ch === '{') depth++;
+        else if ((ch === ']' || ch === '}') && --depth === 0) return text.slice(start, i + 1);
+    }
+    throw new Error('Unterminated JSON value');
+}
+
 /** Map over items with a small concurrency limit, keeping order. */
-async function mapLimit(items, fn) {
+async function mapLimit(items, fn, limit = CONCURRENCY) {
     const results = new Array(items.length);
     let next = 0;
-    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, async () => {
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
         while (next < items.length) {
             const index = next++;
             results[index] = await fn(items[index]);
@@ -153,6 +198,7 @@ async function getDailyProduction(facilities, date) {
 module.exports = {
     getJson,
     getIzsu,
+    getFromSite,
     mapLimit,
     cleanName,
     cleanParameter,

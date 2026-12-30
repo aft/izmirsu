@@ -7,8 +7,9 @@ Izmir Su ve Kanalizasyon Idaresi (IZSU) acik verilerini goruntuleyen veri görse
 
 - **Baraj Durumlari**: Guncel doluluk oranlari, su seviyeleri ve kapasite bilgileri
 - **Su Uretimi**: Gunluk ve aylik uretim verileri, kaynaklara gore dagilim
-- **Su Kesintileri**: Ariza kaynakli kesintiler, etkilenen bolgeler
-- **Su Kalitesi Analizleri**: Haftalik, ilce bazli ve baraj su kalitesi raporlari
+- **Su Tuketimi**: Aylara, ilcelere, abone gruplarina ve mahallelere gore faturalanan su
+- **Su Kesintileri**: Ariza kaynakli ve planli kesintiler, etkilenen bolgeler
+- **Su Kalitesi Analizleri**: Merkez ve cevre ilcelerdeki son analizler, baraj raporlari ve 2009'dan bu yana baraj su kalitesi. Her deger IZSU'nun yayimladigi sinirla karsilastirilir.
 - **Baraj ve Kuyular**: Konum bilgileri ve interaktif harita
 
 ## Teknik Ozellikler
@@ -31,8 +32,18 @@ Veriler [Izmir Buyuksehir Belediyesi Acik Veri API](https://acikveriwapi.izmir.b
 | `/AcikVeriIzsuApi/Analysis/DistrictPointList` | Ilce olcum noktalari |
 | `/AcikVeriIzsuApi/Analysis/AnalysisDistrictResult` | Ilce su analizleri |
 | `/AcikVeriIzsuApi/WaterQualityAnalysisReport/WithTypeList` | Baraj su kalitesi |
+| `/AcikVeriIzsuApi/WaterQualityAnalysisReport/AnalysisDateList` | Baraj analiz tarihleri |
+| `/AcikVeriIzsu/yillik-mahalle-bazli-tuketim-oranlari/{yil}/{ay}` | Mahalle bazli tuketim |
 
-Su kesintileri ve haftalik su analizleri yeni API'de yoktur. Kesintiler eski servisten (`openapi.izmir.bel.tr`) alinmaya calisilir, haftalik analizlerde son yayinlanan veri gosterilir.
+Su kesintileri ve merkez ilcelerin haftalik analizleri API'de yoktur, [izsu.gov.tr](https://www.izsu.gov.tr) sayfalarindan okunur. O sayfalarin yapisi degisirse haftalik analizlerde son alinan veri, kesintilerde hata mesaji gosterilir.
+
+Ayda iki kez toplanip `data/` klasorune yazilan veriler:
+
+| Betik | Dosya |
+|-------|-------|
+| `src/collect-water-data.js` | `data/history.json` (aylik doluluk) |
+| `src/collect-quality-history.js` | `data/quality-history.json` (baraj su kalitesi gecmisi) |
+| `src/collect-consumption.js` | `data/consumption.json` (tuketim) |
 
 ## Bagimliliklar
 
