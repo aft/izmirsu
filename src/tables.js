@@ -12,43 +12,84 @@ const Tables = (function() {
     let districtViewMode = localStorage.getItem('izsu_districtViewMode') || 'card';
     let damQualityViewMode = localStorage.getItem('izsu_damQualityViewMode') || 'card';
 
+    // Parameters shown on a card before the rest is folded
+    const VISIBLE_PARAMS = 8;
+
     /**
-     * Get value class based on quality limits
-     * @param {string} paramName - Parameter name
-     * @param {*} value - Parameter value
-     * @param {Object} qualityLimits - Quality limit thresholds
-     * @returns {string} CSS class name
+     * Describe the comparison of a value with its limit, for tooltips
      */
-    function getValueClass(paramName, value, qualityLimits) {
-        const limit = qualityLimits[paramName];
-        if (!limit) return 'value-normal';
+    function getLimitTitle(standard, unit) {
+        return Quality.parseLimit(standard)
+            ? `${I18n.t('quality.limit')}: ${Quality.formatLimit(standard)} ${Utils.translateUnit(unit)}`.trim()
+            : I18n.t('quality.noLimit');
+    }
 
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return 'value-normal';
+    /**
+     * Render the parameters of a card, values that need attention first
+     * @param {Array} analyses - Items with ParametreAdi, ParametreDegeri, Standart and Birim
+     */
+    function renderParams(analyses) {
+        const rows = Quality.sortBySeverity(analyses).map(a => `
+            <div class="analysis-param" title="${Utils.escapeHtml(getLimitTitle(a.Standart, a.Birim))}">
+                <span class="param-name">${Utils.escapeHtml(Utils.translateParam(a.ParametreAdi))}</span>
+                <span class="param-value ${Quality.getValueClass(a.ParametreDegeri, a.Standart)}">${Utils.escapeHtml(Utils.translateValue(a.ParametreDegeri) || '-')} ${Utils.escapeHtml(Utils.translateUnit(a.Birim))}</span>
+            </div>
+        `);
+        const rest = rows.slice(VISIBLE_PARAMS);
 
-        if (limit.min !== undefined && limit.max !== undefined) {
-            if (numValue < limit.min || numValue > limit.max) {
-                return 'value-danger';
-            }
-            if (numValue < limit.min * 1.1 || numValue > limit.max * 0.9) {
-                return 'value-warning';
-            }
-            return 'value-normal';
-        }
+        return `
+            <div class="analysis-params">${rows.slice(0, VISIBLE_PARAMS).join('')}</div>
+            ${rest.length ? `
+                <details class="analysis-more">
+                    <summary>${I18n.t('quality.showRest', { n: rest.length })}</summary>
+                    <div class="analysis-params">${rest.join('')}</div>
+                </details>
+            ` : ''}
+        `;
+    }
 
-        if (limit.max !== undefined) {
-            if (numValue > limit.max) return 'value-danger';
-            if (numValue > limit.max * 0.8) return 'value-warning';
-            return 'value-normal';
-        }
+    /**
+     * Render one parameter as a table cell
+     */
+    function renderCell(analysis) {
+        if (!analysis) return '<td class="text-center" data-value="">-</td>';
+        const value = analysis.ParametreDegeri;
+        return `<td class="text-center ${Quality.getValueClass(value, analysis.Standart)}" data-value="${Utils.escapeHtml(value || '')}" title="${Utils.escapeHtml(getLimitTitle(analysis.Standart, analysis.Birim))}">${Utils.escapeHtml(Utils.translateValue(value) || '-')}</td>`;
+    }
 
-        if (limit.min !== undefined) {
-            if (numValue < limit.min) return 'value-danger';
-            if (numValue < limit.min * 1.2) return 'value-warning';
-            return 'value-normal';
-        }
+    /**
+     * Render how many values of a card are over, close to or within the limit
+     */
+    function renderSummary(analyses) {
+        const summary = Quality.summarise(analyses);
+        return `<div class="analysis-summary">${['danger', 'warning', 'good']
+            .filter(level => summary[level])
+            .map(level => `<span class="value-${level}">${summary[level]} ${I18n.t(`quality.${level}`)}</span>`)
+            .join('')}</div>`;
+    }
 
-        return 'value-normal';
+    /**
+     * Bring a dam parameter to the shape of the other analyses: treated water, or raw water
+     * when that is all there is. Raw water is not drinking water, so it gets no limit.
+     */
+    function toDamAnalysis(element) {
+        const isRaw = !element.IslenmisSu && element.IslenmemisSu;
+        return {
+            ...element,
+            ParametreDegeri: isRaw ? `${element.IslenmemisSu} (${I18n.t('quality.raw')})` : element.IslenmisSu,
+            Standart: isRaw ? null : element.Standart
+        };
+    }
+
+    /**
+     * Get the state of an outage. Times are published in Turkish time without an offset.
+     * @returns {string} 'active', 'upcoming' or 'ended'
+     */
+    function getOutageState(outage) {
+        const start = Date.parse(`${outage.KesintiTarihi}+03:00`);
+        const end = Date.parse(`${outage.ArizaGiderilmeTarihi}+03:00`);
+        if (end < Date.now()) return 'ended';
+        return start > Date.now() ? 'upcoming' : 'active';
     }
 
     /**
@@ -59,7 +100,7 @@ const Tables = (function() {
         const outages = data.outages || [];
 
         const statsContainer = document.getElementById('outageStats');
-        const activeOutages = outages.filter(o => o.Ongoru !== '2' || !o.ArizaGiderilmeTarihi);
+        const activeOutages = outages.filter(o => getOutageState(o) === 'active');
         const districts = [...new Set(outages.map(o => o.IlceAdi))];
 
         statsContainer.innerHTML = `
@@ -109,22 +150,26 @@ const Tables = (function() {
             return;
         }
 
+        const order = ['active', 'upcoming', 'ended'];
+        filtered = [...filtered].sort((a, b) => order.indexOf(getOutageState(a)) - order.indexOf(getOutageState(b)));
+
         container.innerHTML = filtered.map(outage => {
-            const isResolved = outage.Ongoru === '2' && outage.ArizaGiderilmeTarihi;
+            const state = getOutageState(outage);
             const neighborhoods = (outage.Mahalleler || '').split(',').map(m => m.trim()).filter(m => m);
 
             return `
-                <div class="outage-card ${isResolved ? 'resolved' : ''}">
+                <div class="outage-card ${state}">
                     <div class="outage-card-header">
                         <div class="outage-location">
                             <span class="outage-district">${Utils.escapeHtml(outage.IlceAdi || I18n.t('dams.unknown'))}</span>
                         </div>
-                        <span class="outage-status ${isResolved ? 'resolved' : ''}">${isResolved ? I18n.t('outages.resolved') : I18n.t('outages.active')}</span>
+                        <span class="outage-status ${state}">${I18n.t(`outages.state.${state}`)}</span>
                     </div>
                     <div class="outage-meta">
-                        <span>${I18n.t('outages.type')}: ${Utils.escapeHtml(outage.Tip || '-')}</span>
-                        <span>${I18n.t('outages.unit')}: ${Utils.escapeHtml(outage.Birim || '-')}</span>
-                        <span>${I18n.t('labels.start')}: ${Utils.formatDate(outage.KesintiTarihi)}</span>
+                        <span>${I18n.t('outages.type')}: ${outage.Planli ? `${I18n.t('outages.planned')} - ` : ''}${Utils.escapeHtml(outage.Tip || '-')}</span>
+                        ${outage.Birim ? `<span>${I18n.t('outages.unit')}: ${Utils.escapeHtml(outage.Birim)}</span>` : ''}
+                        <span>${I18n.t('labels.start')}: ${Utils.formatDateTime(outage.KesintiTarihi)}</span>
+                        <span>${I18n.t('outages.expectedEnd')}: ${Utils.formatDateTime(outage.ArizaGiderilmeTarihi)}</span>
                     </div>
                     <div class="outage-description">${Utils.escapeHtml(outage.KesintiSuresi || '')}</div>
                     ${outage.Aciklama ? `<div class="outage-description mt-4">${Utils.escapeHtml(outage.Aciklama)}</div>` : ''}
@@ -144,21 +189,49 @@ const Tables = (function() {
     /**
      * Render analysis section
      * @param {Object} data - Application data
-     * @param {Object} qualityLimits - Quality limit thresholds
      */
-    function renderAnalysisSection(data, qualityLimits) {
-        renderWeeklyAnalysis(data, qualityLimits);
-        renderDistrictAnalysis(data, qualityLimits);
-        renderDamQuality(data, qualityLimits);
+    function renderAnalysisSection(data) {
+        renderQualityStats(data);
+        renderWeeklyAnalysis(data);
+        renderDistrictAnalysis(data);
+        renderDamQuality(data);
+    }
+
+    /**
+     * Render the state of the latest analyses above the tabs
+     */
+    function renderQualityStats(data) {
+        const weekly = (data.weeklyAnalysis?.TumAnalizler || []).filter(p => p.analizSonuclari?.length);
+        const districts = (Array.isArray(data.districtAnalysis) ? data.districtAnalysis : [])
+            .flatMap(d => (d.Noktalar || []).map(p => ({ ...p, AnalizTarihi: p.AnalizTarihi || d.AnalizTarihi })));
+        const total = Quality.summarise([
+            ...weekly.flatMap(p => p.analizSonuclari),
+            ...districts.flatMap(p => p.NoktaAnalizleri || [])
+        ]);
+        const latest = dates => Utils.formatDate(dates.filter(Boolean).sort().pop());
+
+        const tile = (label, value, note, valueClass = '') => `
+            <div class="stat-mini">
+                <div class="stat-mini-label">${label}</div>
+                <div class="stat-mini-value ${valueClass}">${value}</div>
+                <div class="stat-mini-label">${note}</div>
+            </div>
+        `;
+        // Without data "0 values over the limit" would be false reassurance
+        document.getElementById('qualityStats').innerHTML = !weekly.length && !districts.length ? '' : [
+            tile(I18n.t('quality.overLimit'), total.danger, I18n.t('quality.ofValues', { n: Utils.formatNumber(total.good + total.warning + total.danger) }), total.danger ? 'value-danger' : 'value-good'),
+            tile(I18n.t('quality.nearLimit'), total.warning, I18n.t('quality.nearLimitNote'), total.warning ? 'value-warning' : ''),
+            tile(I18n.t('quality.centralPoints'), weekly.length, `${I18n.t('quality.latest')}: ${latest(weekly.map(p => p.analizSonuclari[0].SonucTarihi))}`),
+            tile(I18n.t('quality.districtPoints'), districts.length, `${I18n.t('quality.latest')}: ${latest(districts.map(p => p.AnalizTarihi))}`)
+        ].join('');
     }
 
     /**
      * Render weekly analysis
      * @param {Object} data - Application data
-     * @param {Object} qualityLimits - Quality limit thresholds
      * @param {string} filterParam - Optional parameter filter
      */
-    function renderWeeklyAnalysis(data, qualityLimits, filterParam = '') {
+    function renderWeeklyAnalysis(data, filterParam = '') {
         const weeklyData = data.weeklyAnalysis;
         const cardContainer = document.getElementById('weeklyAnalysisList');
         const tableContainer = document.getElementById('weeklyAnalysisTable');
@@ -170,7 +243,9 @@ const Tables = (function() {
             return;
         }
 
-        const analyses = Array.isArray(weeklyData) ? weeklyData : (weeklyData?.TumAnalizler || []);
+        const getDate = a => a.analizSonuclari?.[0]?.SonucTarihi || '';
+        const analyses = [...(Array.isArray(weeklyData) ? weeklyData : (weeklyData?.TumAnalizler || []))]
+            .sort((a, b) => getDate(b).localeCompare(getDate(a)));
 
         if (!analyses.length) {
             cardContainer.innerHTML = `<div class="empty-state"><p class="empty-state-text">${I18n.t('errors.weeklyAnalysisNotFound')}</p></div>`;
@@ -194,18 +269,18 @@ const Tables = (function() {
         if (analysisViewMode === 'table') {
             cardContainer.classList.add('hidden');
             tableContainer.classList.remove('hidden');
-            renderWeeklyAnalysisTable(analyses, filterParam, qualityLimits);
+            renderWeeklyAnalysisTable(analyses, filterParam);
         } else {
             cardContainer.classList.remove('hidden');
             tableContainer.classList.add('hidden');
-            renderWeeklyAnalysisCards(analyses, filterParam, cardContainer, qualityLimits);
+            renderWeeklyAnalysisCards(analyses, filterParam, cardContainer);
         }
     }
 
     /**
      * Render weekly analysis as cards
      */
-    function renderWeeklyAnalysisCards(analyses, filterParam, container, qualityLimits) {
+    function renderWeeklyAnalysisCards(analyses, filterParam, container) {
         container.innerHTML = analyses.map(analysis => {
             let results = analysis.analizSonuclari || [];
 
@@ -223,17 +298,8 @@ const Tables = (function() {
                         <div class="analysis-card-title">${Utils.escapeHtml(analysis.NoktaTanimi || I18n.t('dams.unknown'))}</div>
                         <div class="analysis-card-date">${latestDate}</div>
                     </div>
-                    <div class="analysis-params">
-                        ${results.slice(0, 8).map(r => {
-                            const valueClass = getValueClass(r.ParametreAdi, r.ParametreDegeri, qualityLimits);
-                            return `
-                                <div class="analysis-param">
-                                    <span class="param-name">${Utils.escapeHtml(Utils.translateParam(r.ParametreAdi))}</span>
-                                    <span class="param-value ${valueClass}">${Utils.escapeHtml(Utils.translateValue(r.ParametreDegeri) || '-')} ${Utils.escapeHtml(Utils.translateUnit(r.Birim))}</span>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
+                    ${renderSummary(results)}
+                    ${renderParams(results)}
                 </div>
             `;
         }).filter(html => html).join('');
@@ -246,7 +312,7 @@ const Tables = (function() {
     /**
      * Render weekly analysis as table
      */
-    function renderWeeklyAnalysisTable(analyses, filterParam, qualityLimits) {
+    function renderWeeklyAnalysisTable(analyses, filterParam) {
         const container = document.getElementById('weeklyAnalysisTable');
 
         const allParams = new Set();
@@ -284,19 +350,14 @@ const Tables = (function() {
                         const rawDate = results[0].SonucTarihi || '';
                         const valueMap = {};
                         results.forEach(r => {
-                            valueMap[r.ParametreAdi] = { value: r.ParametreDegeri, unit: r.Birim };
+                            valueMap[r.ParametreAdi] = r;
                         });
 
                         return `
                             <tr>
                                 <td data-value="${Utils.escapeHtml(analysis.NoktaTanimi || '')}">${Utils.escapeHtml(analysis.NoktaTanimi || I18n.t('dams.unknown'))}</td>
                                 <td data-value="${rawDate}">${latestDate}</td>
-                                ${params.map(p => {
-                                    const d = valueMap[p];
-                                    if (!d) return '<td class="text-center" data-value="">-</td>';
-                                    const valueClass = getValueClass(p, d.value, qualityLimits);
-                                    return `<td class="text-center ${valueClass}" data-value="${d.value || ''}">${Utils.escapeHtml(Utils.translateValue(d.value) || '-')}</td>`;
-                                }).join('')}
+                                ${params.map(p => renderCell(valueMap[p])).join('')}
                             </tr>
                         `;
                     }).filter(html => html).join('')}
@@ -310,10 +371,9 @@ const Tables = (function() {
     /**
      * Render district analysis
      * @param {Object} data - Application data
-     * @param {Object} qualityLimits - Quality limit thresholds
      * @param {string} filterDistrict - Optional district filter
      */
-    function renderDistrictAnalysis(data, qualityLimits, filterDistrict = '') {
+    function renderDistrictAnalysis(data, filterDistrict = '') {
         const districtData = data.districtAnalysis;
         const cardContainer = document.getElementById('districtAnalysisList');
         const tableContainer = document.getElementById('districtAnalysisTable');
@@ -346,18 +406,18 @@ const Tables = (function() {
         if (districtViewMode === 'table') {
             cardContainer.classList.add('hidden');
             tableContainer.classList.remove('hidden');
-            renderDistrictAnalysisTable(districts, qualityLimits);
+            renderDistrictAnalysisTable(districts);
         } else {
             cardContainer.classList.remove('hidden');
             tableContainer.classList.add('hidden');
-            renderDistrictAnalysisCards(districts, cardContainer, qualityLimits);
+            renderDistrictAnalysisCards(districts, cardContainer);
         }
     }
 
     /**
      * Render district analysis as cards
      */
-    function renderDistrictAnalysisCards(districts, container, qualityLimits) {
+    function renderDistrictAnalysisCards(districts, container) {
         container.innerHTML = districts.map(district => {
             const points = district.Noktalar || [];
 
@@ -370,17 +430,8 @@ const Tables = (function() {
                             <div class="analysis-card-title">${Utils.escapeHtml(district.IlceAdi)} - ${Utils.escapeHtml(point.Adres || I18n.t('dams.unknown'))}</div>
                             <div class="analysis-card-date">${Utils.formatDate(point.AnalizTarihi || district.AnalizTarihi)}</div>
                         </div>
-                        <div class="analysis-params">
-                            ${analyses.slice(0, 8).map(a => {
-                                const valueClass = getValueClass(a.ParametreAdi, a.ParametreDegeri, qualityLimits);
-                                return `
-                                    <div class="analysis-param">
-                                        <span class="param-name">${Utils.escapeHtml(Utils.translateParam(a.ParametreAdi))}</span>
-                                        <span class="param-value ${valueClass}">${Utils.escapeHtml(Utils.translateValue(a.ParametreDegeri) || '-')} ${Utils.escapeHtml(Utils.translateUnit(a.Birim))}</span>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
+                        ${renderSummary(analyses)}
+                        ${renderParams(analyses)}
                     </div>
                 `;
             }).join('');
@@ -394,7 +445,7 @@ const Tables = (function() {
     /**
      * Render district analysis as table
      */
-    function renderDistrictAnalysisTable(districts, qualityLimits) {
+    function renderDistrictAnalysisTable(districts) {
         const container = document.getElementById('districtAnalysisTable');
 
         const allParams = new Set();
@@ -407,7 +458,7 @@ const Tables = (function() {
                 const valueMap = {};
                 analyses.forEach(a => {
                     allParams.add(a.ParametreAdi);
-                    valueMap[a.ParametreAdi] = { value: a.ParametreDegeri, unit: a.Birim };
+                    valueMap[a.ParametreAdi] = a;
                 });
                 rows.push({
                     district: district.IlceAdi,
@@ -440,12 +491,7 @@ const Tables = (function() {
                             <td data-value="${Utils.escapeHtml(row.district)}">${Utils.escapeHtml(row.district)}</td>
                             <td data-value="${Utils.escapeHtml(row.address || '')}">${Utils.escapeHtml(row.address || '-')}</td>
                             <td data-value="${row.date || ''}">${Utils.formatDate(row.date)}</td>
-                            ${params.map(p => {
-                                const d = row.values[p];
-                                if (!d) return '<td class="text-center" data-value="">-</td>';
-                                const valueClass = getValueClass(p, d.value, qualityLimits);
-                                return `<td class="text-center ${valueClass}" data-value="${d.value || ''}">${Utils.escapeHtml(Utils.translateValue(d.value) || '-')}</td>`;
-                            }).join('')}
+                            ${params.map(p => renderCell(row.values[p])).join('')}
                         </tr>
                     `).join('')}
                 </tbody>
@@ -458,10 +504,9 @@ const Tables = (function() {
     /**
      * Render dam quality reports
      * @param {Object} data - Application data
-     * @param {Object} qualityLimits - Quality limit thresholds
      * @param {string} filterDam - Optional dam filter
      */
-    function renderDamQuality(data, qualityLimits, filterDam = '') {
+    function renderDamQuality(data, filterDam = '') {
         const qualityData = data.damQuality;
         const cardContainer = document.getElementById('damQualityList');
         const tableContainer = document.getElementById('damQualityTable');
@@ -494,18 +539,18 @@ const Tables = (function() {
         if (damQualityViewMode === 'table') {
             cardContainer.classList.add('hidden');
             tableContainer.classList.remove('hidden');
-            renderDamQualityTable(dams, qualityLimits);
+            renderDamQualityTable(dams);
         } else {
             cardContainer.classList.remove('hidden');
             tableContainer.classList.add('hidden');
-            renderDamQualityCards(dams, cardContainer, qualityLimits);
+            renderDamQualityCards(dams, cardContainer);
         }
     }
 
     /**
      * Render dam quality as cards
      */
-    function renderDamQualityCards(dams, container, qualityLimits) {
+    function renderDamQualityCards(dams, container) {
         container.innerHTML = dams.map(dam => {
             const analyses = dam.Analizler || [];
 
@@ -515,23 +560,13 @@ const Tables = (function() {
                         <div class="analysis-card-title">${Utils.escapeHtml(dam.BarajAdi || I18n.t('dams.unknown'))}</div>
                         <div class="analysis-card-date">${Utils.formatDate(dam.Tarih)}</div>
                     </div>
+                    ${renderSummary(analyses.flatMap(a => a.AnalizElemanlari || []).map(toDamAnalysis))}
                     ${analyses.map(analysis => {
-                        const elements = analysis.AnalizElemanlari || [];
+                        const elements = (analysis.AnalizElemanlari || []).map(toDamAnalysis);
                         return `
                             <div class="mb-4">
                                 <div class="text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">${Utils.escapeHtml(analysis.AnalizTipAdi || '')}</div>
-                                <div class="analysis-params">
-                                    ${elements.slice(0, 6).map(e => {
-                                        const value = e.IslenmisSu || e.IslenmemisSu || '-';
-                                        const valueClass = getValueClass(e.ParametreAdi, value, qualityLimits);
-                                        return `
-                                            <div class="analysis-param">
-                                                <span class="param-name">${Utils.escapeHtml(Utils.translateParam(e.ParametreAdi))}</span>
-                                                <span class="param-value ${valueClass}">${Utils.escapeHtml(Utils.translateValue(value))} ${Utils.escapeHtml(Utils.translateUnit(e.Birim))}</span>
-                                            </div>
-                                        `;
-                                    }).join('')}
-                                </div>
+                                ${renderParams(elements)}
                             </div>
                         `;
                     }).join('')}
@@ -547,7 +582,7 @@ const Tables = (function() {
     /**
      * Render dam quality as table
      */
-    function renderDamQualityTable(dams, qualityLimits) {
+    function renderDamQualityTable(dams) {
         const container = document.getElementById('damQualityTable');
 
         const allParams = new Set();
@@ -556,14 +591,10 @@ const Tables = (function() {
         dams.forEach(dam => {
             const analyses = dam.Analizler || [];
             analyses.forEach(analysis => {
-                const elements = analysis.AnalizElemanlari || [];
                 const valueMap = {};
-                elements.forEach(e => {
+                (analysis.AnalizElemanlari || []).map(toDamAnalysis).forEach(e => {
                     allParams.add(e.ParametreAdi);
-                    valueMap[e.ParametreAdi] = {
-                        value: e.IslenmisSu || e.IslenmemisSu,
-                        unit: e.Birim
-                    };
+                    valueMap[e.ParametreAdi] = e;
                 });
                 rows.push({
                     dam: dam.BarajAdi,
@@ -596,12 +627,7 @@ const Tables = (function() {
                             <td data-value="${Utils.escapeHtml(row.dam)}">${Utils.escapeHtml(row.dam)}</td>
                             <td data-value="${Utils.escapeHtml(row.type || '')}">${Utils.escapeHtml(row.type || '-')}</td>
                             <td data-value="${row.date || ''}">${Utils.formatDate(row.date)}</td>
-                            ${params.map(p => {
-                                const d = row.values[p];
-                                if (!d) return '<td class="text-center" data-value="">-</td>';
-                                const valueClass = getValueClass(p, d.value, qualityLimits);
-                                return `<td class="text-center ${valueClass}" data-value="${d.value || ''}">${Utils.escapeHtml(Utils.translateValue(d.value) || '-')}</td>`;
-                            }).join('')}
+                            ${params.map(p => renderCell(row.values[p])).join('')}
                         </tr>
                     `).join('')}
                 </tbody>
@@ -660,8 +686,7 @@ const Tables = (function() {
         setAnalysisViewMode,
         setDistrictViewMode,
         setDamQualityViewMode,
-        getViewModes,
-        getValueClass
+        getViewModes
     };
 })();
 

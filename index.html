@@ -16,6 +16,7 @@
             <nav class="nav">
                 <a href="#barajlar" class="nav-link active" data-section="barajlar" data-i18n="nav.dams">Barajlar</a>
                 <a href="#uretim" class="nav-link" data-section="uretim" data-i18n="nav.production">Uretim</a>
+                <a href="#tuketim" class="nav-link" data-section="tuketim" data-i18n="nav.consumption">Tuketim</a>
                 <a href="#kesintiler" class="nav-link" data-section="kesintiler" data-i18n="nav.outages">Kesintiler</a>
                 <a href="#analizler" class="nav-link" data-section="analizler" data-i18n="nav.analysis">Analizler</a>
                 <a href="#kaynaklar" class="nav-link" data-section="kaynaklar" data-i18n="nav.sources">Kaynaklar</a>
@@ -176,6 +177,62 @@
             </div>
         </section>
 
+        <!-- Tuketim Section -->
+        <section id="tuketim" class="section">
+            <div class="section-header">
+                <h2 data-i18n="consumption.title">Su Tuketimi</h2>
+                <p class="section-desc" data-i18n="consumption.subtitle">Faturalanan su tuketimi</p>
+            </div>
+
+            <div class="filter-row">
+                <label class="control-label">
+                    <span data-i18n="outages.district">Ilce</span>:
+                    <select id="consumptionDistrict" class="control-select"></select>
+                </label>
+                <span class="control-label" id="consumptionMonth"></span>
+            </div>
+
+            <div class="stats-row" id="consumptionStats">
+                <!-- Consumption stats will be rendered here -->
+            </div>
+
+            <div class="chart-container">
+                <h3 data-i18n="consumption.monthly">Yillara Gore Aylik Tuketim</h3>
+                <div class="chart-wrapper">
+                    <canvas id="consumptionMonthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 data-i18n="consumption.byGroup">Abone Grubuna Gore Tuketim</h3>
+                <div class="chart-wrapper chart-short">
+                    <canvas id="consumptionGroupChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header-with-controls">
+                    <h3 data-i18n="consumption.byDistrict">Ilcelere Gore Tuketim</h3>
+                    <select id="consumptionMetric" class="control-select" aria-label="Olcu">
+                        <option value="total" data-i18n="consumption.total">Toplam tuketim</option>
+                        <option value="subscriber" data-i18n="consumption.perSubscriber">Konut abonesi basina</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper chart-tall">
+                    <canvas id="consumptionDistrictChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 data-i18n="consumption.byNeighbourhood">Mahallelere Gore Tuketim</h3>
+                <p class="section-desc" id="consumptionTableNote"></p>
+                <div class="table-wrapper" id="consumptionNeighbourhoods">
+                    <!-- Neighbourhood table will be rendered here -->
+                </div>
+                <p class="section-desc" data-i18n="consumption.subscriberNote">Abone sayisi o ay okunan sayac sayisidir.</p>
+            </div>
+        </section>
+
         <!-- Kesintiler Section -->
         <section id="kesintiler" class="section">
             <div class="section-header">
@@ -214,6 +271,16 @@
                 <h2 data-i18n="analysis.title">Su Kalitesi Analizleri</h2>
                 <p class="section-desc" data-i18n="analysis.subtitle">Haftalik analiz sonuclari ve baraj su kalitesi raporlari</p>
             </div>
+
+            <div class="stats-row" id="qualityStats">
+                <!-- Quality stats will be rendered here -->
+            </div>
+            <p class="section-desc quality-legend">
+                <span class="value-good" data-i18n="quality.good">sinir icinde</span>
+                <span class="value-warning" data-i18n="quality.warning">sinira yakin</span>
+                <span class="value-danger" data-i18n="quality.danger">siniri asiyor</span>
+                <span data-i18n="quality.legendNote">Renksiz degerlerin sayisal siniri yoktur.</span>
+            </p>
 
             <div class="tabs">
                 <button class="tab-btn active" data-tab="haftalik" data-i18n="analysis.weekly">Haftalik Analizler</button>
@@ -270,6 +337,26 @@
             </div>
 
             <div class="tab-content" id="baraj-content">
+                <div class="chart-container">
+                    <h3 data-i18n="quality.history">Yillar Icinde Baraj Su Kalitesi</h3>
+                    <div class="filter-row">
+                        <label class="control-label">
+                            <span data-i18n="dams.dam">Baraj</span>:
+                            <select id="historyDam" class="control-select"></select>
+                        </label>
+                        <label class="control-label">
+                            <span data-i18n="analysis.parameter">Parametre</span>:
+                            <select id="historyParameter" class="control-select"></select>
+                        </label>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="qualityHistoryChart"></canvas>
+                    </div>
+                    <p class="section-desc quality-legend" id="historyNote"></p>
+                    <div class="history-warnings" id="historyWarnings"></div>
+                    <p class="section-desc" data-i18n="quality.historyNote">Ici bos noktalar olcum sinirinin altindadir.</p>
+                </div>
+                <h3 class="subsection-title" data-i18n="quality.latestReports">Son Raporlar</h3>
                 <div class="filter-row">
                     <label class="control-label">
                         <span data-i18n="dams.dam">Baraj</span>:
@@ -403,12 +490,15 @@
     <script src="src/api.js"></script>
     <script src="src/i18n.js"></script>
     <script src="src/utils.js"></script>
+    <script src="src/quality.js"></script>
     <script src="src/charts.js"></script>
     <script src="src/ui.js"></script>
     <script src="src/countdown.js"></script>
     <script src="src/tables.js"></script>
     <script src="src/production.js"></script>
     <script src="src/map.js"></script>
+    <script src="src/consumption.js"></script>
+    <script src="src/quality-history.js"></script>
     <script src="src/app.js"></script>
 </body>
 </html>

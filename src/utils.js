@@ -14,8 +14,14 @@ const Utils = (function() {
      */
     function translateParam(param) {
         if (!param) return '-';
-        const translated = I18n.t(`params.${param}`);
-        return translated.startsWith('params.') ? param : translated;
+        const translate = name => {
+            const translated = I18n.t(`params.${name}`);
+            return translated.startsWith('params.') ? name : translated;
+        };
+        const translated = translate(param);
+        // "Kurşun (Pb)": translate the name and keep the symbol
+        const symbol = translated === param && param.match(/^(.+?) (\(.+\))$/);
+        return symbol ? `${translate(symbol[1])} ${symbol[2]}` : translated;
     }
 
     /**

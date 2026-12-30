@@ -14,6 +14,7 @@
   "nav": {
     "dams": "Dams",
     "production": "Production",
+    "consumption": "Consumption",
     "outages": "Outages",
     "analysis": "Analysis",
     "sources": "Sources"
@@ -91,9 +92,37 @@
     "tableHint": "Hover to see average. Red: 20%+ below, Yellow: 10-20% below, Green: 20%+ above",
     "month": "Month"
   },
+  "consumption": {
+    "title": "Water Consumption",
+    "subtitle": "Billed water, based on meter readings. The current month is left out until it is complete.",
+    "allDistricts": "All districts",
+    "dataMonth": "Latest full month",
+    "total": "Total consumption",
+    "change": "Compared with the same month last year",
+    "daily": "Daily average",
+    "perSubscriber": "Per household subscriber",
+    "monthly": "Monthly Consumption by Year",
+    "byGroup": "Consumption by Subscriber Group",
+    "byDistrict": "Consumption by District",
+    "byNeighbourhood": "Consumption by Neighborhood",
+    "neighbourhood": "Neighborhood",
+    "totalShort": "Total (m3)",
+    "household": "Household (m3)",
+    "subscribers": "Household subscribers read",
+    "tableAll": "The {n} neighborhoods that use the most water (of {total}). Select a district above to see all of its neighborhoods.",
+    "tableDistrict": "{district}: {n} neighborhoods",
+    "subscriberNote": "Subscribers are the meters read that month. Buildings that share one meter show a high consumption per subscriber. No average is shown for neighborhoods with fewer than 50 subscribers.",
+    "groups": {
+      "Konut": "Household",
+      "Konut Dışı": "Non-household",
+      "Sanayi": "Industry",
+      "Tarım Hayvan": "Agriculture and livestock",
+      "Diğer": "Other"
+    }
+  },
   "outages": {
     "title": "Water Outages",
-    "subtitle": "Fault-based water outages",
+    "subtitle": "Water outages caused by faults and planned work",
     "active": "Active Outages",
     "total": "Total Records",
     "districts": "Affected Districts",
@@ -105,16 +134,22 @@
     "type": "Type",
     "unit": "Unit",
     "status": "Status",
-    "resolved": "Resolved",
     "notFound": "No outages found",
     "filterAll": "All",
-    "byDistrict": "Outages by District"
+    "byDistrict": "Outages by District",
+    "state": {
+      "active": "Ongoing",
+      "upcoming": "Not started",
+      "ended": "Time is up"
+    },
+    "planned": "Planned",
+    "expectedEnd": "Expected end"
   },
   "analysis": {
     "title": "Water Analysis",
-    "subtitle": "Weekly water quality analysis",
-    "weekly": "Weekly Analysis",
-    "district": "District Analysis",
+    "subtitle": "Latest analyses at sampling points, and dam water quality",
+    "weekly": "Central Districts",
+    "district": "Outer Districts",
     "damQuality": "Dam Quality Reports",
     "parameter": "Parameter",
     "value": "Value",
@@ -124,6 +159,34 @@
     "viewCard": "Card",
     "viewTable": "Table",
     "view": "View"
+  },
+  "quality": {
+    "good": "within the limit",
+    "warning": "close to the limit",
+    "danger": "over the limit",
+    "legendNote": "Each value is compared with the limit published by İZSU. Values without a color have no numeric limit or were not measured.",
+    "limit": "Limit",
+    "lowerLimit": "Lower limit",
+    "upperLimit": "Upper limit",
+    "noLimit": "No numeric limit",
+    "raw": "raw water",
+    "showRest": "{n} more parameters",
+    "unitNote": "Values before {year} are left out because they appear to be published in a different unit.",
+    "outlierNote": "The values on these dates are more than {ratio} times the usual value in this dam: {dates}. They may be unit or typing errors.",
+    "overLimit": "Values over the limit",
+    "ofValues": "out of {n} values",
+    "nearLimit": "Values close to the limit",
+    "nearLimitNote": "above 80% of the limit",
+    "centralPoints": "Central sampling points",
+    "districtPoints": "Outer district sampling points",
+    "latest": "Latest analysis",
+    "highest": "Highest",
+    "measurements": "Measurements",
+    "treatedWater": "Treated water",
+    "rawWater": "Raw water",
+    "history": "Dam Water Quality Over the Years",
+    "latestReports": "Latest Reports",
+    "historyNote": "Hollow points are below the lowest amount the laboratory can measure. The limit applies to treated water only. Values are shown as published by İZSU and may contain typing or unit errors."
   },
   "sources": {
     "title": "Dams and Wells",
@@ -136,13 +199,14 @@
   "map": {
     "legend": "Legend",
     "quality": "Water Quality",
-    "qualityGood": "Good",
-    "qualityWarning": "Warning",
-    "qualityCritical": "Critical",
+    "qualityGood": "Within the limit",
+    "qualityWarning": "Close to the limit",
+    "qualityCritical": "Over the limit",
     "flow": "Water Flow",
     "flowNote": "Line thickness = production amount",
     "cityCenter": "Izmir City Center",
-    "distributionPoint": "Water distribution point"
+    "distributionPoint": "Water distribution point",
+    "approximate": "approximate location"
   },
   "countdown": {
     "title": "Remaining Water",
@@ -190,7 +254,8 @@
     "damQualityError": "Could not load dam quality data",
     "damQualityNotFound": "Dam quality data not found",
     "noResults": "No results found",
-    "retry": "Retry"
+    "retry": "Retry",
+    "sectionDataError": "Data could not be loaded"
   },
   "labels": {
     "dailyTotal": "Daily Total Production",
@@ -206,14 +271,26 @@
   },
   "analysisValues": {
     "UYGUN": "Suitable",
-    "UYGUN DEĞİL": "Not Suitable"
+    "UYGUN DEĞİL": "Not Suitable",
+    "Uygun": "Suitable",
+    "Saptanamadı": "Not detected",
+    "SAPTANAMADI": "Not detected",
+    "spt": "Not detected",
+    "BAKILAMADI": "Not tested"
   },
   "analysisUnits": {
     "Sayı/100 ml": "Count/100 ml",
     "mg/L": "mg/L",
     "NTU": "NTU",
     "µS/cm": "µS/cm",
-    "pH": "pH"
+    "pH": "pH",
+    "adet/100 ml": "count/100 ml",
+    "adet / 100 ml": "count/100 ml",
+    "adet /100 ml": "count/100 ml",
+    "adet/250 ml": "count/250 ml",
+    "adet/50 ml": "count/50 ml",
+    "adet / 1 ml": "count/1 ml",
+    "mSV/yıl": "mSv/year"
   },
   "params": {
     "Bulanıklık": "Turbidity",
@@ -269,6 +346,41 @@
     "Çözünmüş Oksijen": "Dissolved Oxygen",
     "Bulaniklık": "Turbidity",
     "Iletkenlik": "Conductivity",
-    "Oksitlenebilirlik": "Oxidizability"
+    "Oksitlenebilirlik": "Oxidizability",
+    "Akrilamid": "Acrylamide",
+    "Amonyak Azotu": "Ammonia Nitrogen",
+    "Baryum": "Barium",
+    "Benzen": "Benzene",
+    "Benzo(a)piren": "Benzo(a)pyrene",
+    "Berilyum": "Beryllium",
+    "1,2 Dikloretan": "1,2-Dichloroethane",
+    "1-2 Dikloretan": "1,2-Dichloroethane",
+    "Bromat": "Bromate",
+    "Bromür": "Bromide",
+    "E.koli": "E.coli",
+    "Enterekok": "Enterococci",
+    "Enterokok": "Enterococci",
+    "Enterovirüs Üremesi": "Enterovirus",
+    "Epikloridin": "Epichlorohydrin",
+    "Fekal Koliform": "Fecal Coliform",
+    "Fekal Streptekok": "Fecal Streptococci",
+    "Fenolik Maddeler": "Phenolic Substances",
+    "Kobalt": "Cobalt",
+    "Koloni Sayımı": "Colony Count",
+    "Koloni Sayımı 22°C": "Colony Count 22°C",
+    "Nitratlar": "Nitrates",
+    "Orto Fosfat": "Orthophosphate",
+    "Patojen Staphylococcus": "Pathogenic Staphylococcus",
+    "Polisiklik Aromatik Hidrokarbonlar": "Polycyclic Aromatic Hydrocarbons",
+    "Reaktif Fosfor": "Reactive Phosphorus",
+    "T. Gösterge Dozu": "Total Indicative Dose",
+    "T.Krom": "Total Chromium",
+    "Tetrakloreten Ve Trikloreten": "Tetrachloroethene and Trichloroethene",
+    "Toplam Koliformlar": "Total Coliforms",
+    "Toplam Pestisit": "Total Pesticides",
+    "Toplam Trihalometanlar": "Total Trihalomethanes",
+    "Trityum": "Tritium",
+    "Vanadyum": "Vanadium",
+    "Vinil Klorür": "Vinyl Chloride"
   }
 }

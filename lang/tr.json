@@ -14,6 +14,7 @@
   "nav": {
     "dams": "Barajlar",
     "production": "Üretim",
+    "consumption": "Tüketim",
     "outages": "Kesintiler",
     "analysis": "Analizler",
     "sources": "Kaynaklar"
@@ -91,9 +92,37 @@
     "tableHint": "Hover ile ortalama değeri görün. Kırmızı: %20+ düşük, Sarı: %10-20 düşük, Yeşil: %20+ yüksek",
     "month": "Ay"
   },
+  "consumption": {
+    "title": "Su Tüketimi",
+    "subtitle": "Sayaç okumalarına göre faturalanan su. İçinde bulunulan ay tamamlanmadığı için gösterilmez.",
+    "allDistricts": "Tüm ilçeler",
+    "dataMonth": "Son tam ay",
+    "total": "Toplam tüketim",
+    "change": "Geçen yılın aynı ayına göre",
+    "daily": "Günlük ortalama",
+    "perSubscriber": "Konut abonesi başına",
+    "monthly": "Yıllara Göre Aylık Tüketim",
+    "byGroup": "Abone Grubuna Göre Tüketim",
+    "byDistrict": "İlçelere Göre Tüketim",
+    "byNeighbourhood": "Mahallelere Göre Tüketim",
+    "neighbourhood": "Mahalle",
+    "totalShort": "Toplam (m3)",
+    "household": "Konut (m3)",
+    "subscribers": "Okunan konut abonesi",
+    "tableAll": "En çok su tüketen {n} mahalle (toplam {total}). Hepsini görmek için yukarıdan ilçe seçin.",
+    "tableDistrict": "{district}: {n} mahalle",
+    "subscriberNote": "Abone sayısı o ay okunan sayaç sayısıdır. Ortak sayaç kullanan binalarda abone başına tüketim yüksek görünür. 50'den az abonesi olan mahallelerde ortalama gösterilmez.",
+    "groups": {
+      "Konut": "Konut",
+      "Konut Dışı": "Konut dışı",
+      "Sanayi": "Sanayi",
+      "Tarım Hayvan": "Tarım ve hayvancılık",
+      "Diğer": "Diğer"
+    }
+  },
   "outages": {
     "title": "Su Kesintileri",
-    "subtitle": "Arıza kaynaklı su kesintileri",
+    "subtitle": "Arıza kaynaklı ve planlı su kesintileri",
     "active": "Aktif Kesinti",
     "total": "Toplam Kayıt",
     "districts": "Etkilenen İlçe",
@@ -105,16 +134,22 @@
     "type": "Tip",
     "unit": "Birim",
     "status": "Durum",
-    "resolved": "Giderildi",
     "notFound": "Kesinti bulunamadı",
     "filterAll": "Tümü",
-    "byDistrict": "İlçelere Göre Kesinti Dağılımı"
+    "byDistrict": "İlçelere Göre Kesinti Dağılımı",
+    "state": {
+      "active": "Devam ediyor",
+      "upcoming": "Başlamadı",
+      "ended": "Süresi doldu"
+    },
+    "planned": "Planlı",
+    "expectedEnd": "Tahmini bitiş"
   },
   "analysis": {
     "title": "Su Analizleri",
-    "subtitle": "Haftalık su kalite analizleri",
-    "weekly": "Haftalık Analizler",
-    "district": "İlçe Analizleri",
+    "subtitle": "Ölçüm noktalarındaki son analizler ve baraj su kalitesi",
+    "weekly": "Merkez İlçeler",
+    "district": "Çevre İlçeler",
     "damQuality": "Baraj Kalite Raporları",
     "parameter": "Parametre",
     "value": "Değer",
@@ -124,6 +159,34 @@
     "viewCard": "Kart",
     "viewTable": "Tablo",
     "view": "Görünüm"
+  },
+  "quality": {
+    "good": "sınır içinde",
+    "warning": "sınıra yakın",
+    "danger": "sınırı aşıyor",
+    "legendNote": "Her değer İZSU'nun yayımladığı sınırla karşılaştırılır. Renksiz değerlerin sayısal sınırı yoktur ya da ölçülmemiştir.",
+    "limit": "Sınır",
+    "lowerLimit": "Alt sınır",
+    "upperLimit": "Üst sınır",
+    "noLimit": "Sayısal sınır yok",
+    "raw": "ham su",
+    "showRest": "{n} parametre daha",
+    "unitNote": "{year} öncesindeki değerler başka bir birimle yayımlanmış göründüğü için gösterilmiyor.",
+    "outlierNote": "Şu tarihlerdeki değerler bu barajdaki olağan değerin {ratio} katından fazla: {dates}. Birim ya da yazım hatası olabilir.",
+    "overLimit": "Sınırı aşan değer",
+    "ofValues": "{n} değer içinde",
+    "nearLimit": "Sınıra yakın değer",
+    "nearLimitNote": "sınırın %80'inin üstünde",
+    "centralPoints": "Merkez ölçüm noktası",
+    "districtPoints": "Çevre ilçe ölçüm noktası",
+    "latest": "Son analiz",
+    "highest": "En yüksek",
+    "measurements": "Ölçüm sayısı",
+    "treatedWater": "İşlenmiş su",
+    "rawWater": "Ham su",
+    "history": "Yıllar İçinde Baraj Su Kalitesi",
+    "latestReports": "Son Raporlar",
+    "historyNote": "İçi boş noktalar laboratuvarın ölçebildiği en düşük değerin altındadır. Sınır yalnızca işlenmiş su için geçerlidir. Değerler İZSU'nun yayımladığı gibidir, aralarında yazım ya da birim hatası olabilir."
   },
   "sources": {
     "title": "Baraj ve Kuyular",
@@ -136,13 +199,14 @@
   "map": {
     "legend": "Lejant",
     "quality": "Su Kalitesi",
-    "qualityGood": "İyi",
-    "qualityWarning": "Uyarı",
-    "qualityCritical": "Kritik",
+    "qualityGood": "Sınır içinde",
+    "qualityWarning": "Sınıra yakın",
+    "qualityCritical": "Sınırı aşıyor",
     "flow": "Su Akışı",
     "flowNote": "Çizgi kalınlığı = üretim miktarı",
     "cityCenter": "İzmir Şehir Merkezi",
-    "distributionPoint": "Su dağılım noktası"
+    "distributionPoint": "Su dağılım noktası",
+    "approximate": "yaklaşık konum"
   },
   "countdown": {
     "title": "Kalan Su",
@@ -190,7 +254,8 @@
     "damQualityError": "Baraj kalite verisi yüklenemedi",
     "damQualityNotFound": "Baraj kalite verisi bulunamadı",
     "noResults": "Sonuç bulunamadı",
-    "retry": "Tekrar Dene"
+    "retry": "Tekrar Dene",
+    "sectionDataError": "Veri yüklenemedi"
   },
   "labels": {
     "dailyTotal": "Günlük Toplam Üretim",

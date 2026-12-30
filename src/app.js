@@ -11,49 +11,6 @@ const App = (function() {
     let historyData = null;
     let consumptionData = null;
 
-    // Water quality parameter limits (for color coding)
-    // Based on Turkish drinking water standards (TS 266 / WHO guidelines)
-    const QUALITY_LIMITS = {
-        'pH': { min: 6.5, max: 9.5 },
-        'PH': { min: 6.5, max: 9.5 },
-        'Bulaniklik': { max: 1 },
-        'Bulaniklık': { max: 1 },
-        'Turbidite': { max: 1 },
-        'Serbest Klor': { min: 0.2, max: 0.5 },
-        'Serbest Residuel Klor': { min: 0.2, max: 0.5 },
-        'Klor': { min: 0.2, max: 0.5 },
-        'Residuel Klor': { min: 0.2, max: 0.5 },
-        'Iletkenlik': { max: 2500 },
-        'Elektriksel Iletkenlik': { max: 2500 },
-        'Nitrat': { max: 50 },
-        'NO3': { max: 50 },
-        'Nitrit': { max: 0.5 },
-        'NO2': { max: 0.5 },
-        'Amonyum': { max: 0.5 },
-        'NH4': { max: 0.5 },
-        'Demir': { max: 0.2 },
-        'Fe': { max: 0.2 },
-        'Mangan': { max: 0.05 },
-        'Mn': { max: 0.05 },
-        'Aluminyum': { max: 0.2 },
-        'Al': { max: 0.2 },
-        'Florur': { max: 1.5 },
-        'F': { max: 1.5 },
-        'Sulfat': { max: 250 },
-        'SO4': { max: 250 },
-        'Klorur': { max: 250 },
-        'Cl': { max: 250 },
-        'Renk': { max: 20 },
-        'Toplam Sertlik': { max: 500 },
-        'Sertlik': { max: 500 },
-        'E.Coli': { max: 0 },
-        'E. Coli': { max: 0 },
-        'Escherichia Coli': { max: 0 },
-        'Koliform': { max: 0 },
-        'Toplam Koliform': { max: 0 },
-        'Koliform Bakteri': { max: 0 }
-    };
-
     /**
      * Initialize application
      */
@@ -72,6 +29,8 @@ const App = (function() {
             ]);
             loadConsumptionData().catch(() => {});
             renderAll();
+            Consumption.load();
+            QualityHistory.load();
             UI.updateStatusBar();
         } catch (error) {
             console.error('Initialization error:', error);
@@ -204,7 +163,7 @@ const App = (function() {
         renderDamSection();
         Production.render(data);
         Tables.renderOutageSection(data);
-        Tables.renderAnalysisSection(data, QUALITY_LIMITS);
+        Tables.renderAnalysisSection(data);
         renderSourcesSection();
     }
 
@@ -395,30 +354,30 @@ const App = (function() {
     }
 
     function handleParameterFilter(e) {
-        Tables.renderWeeklyAnalysis(data, QUALITY_LIMITS, e.target.value);
+        Tables.renderWeeklyAnalysis(data, e.target.value);
     }
 
     function handleAnalysisDistrictFilter(e) {
-        Tables.renderDistrictAnalysis(data, QUALITY_LIMITS, e.target.value);
+        Tables.renderDistrictAnalysis(data, e.target.value);
     }
 
     function handleDamQualityFilter(e) {
-        Tables.renderDamQuality(data, QUALITY_LIMITS, e.target.value);
+        Tables.renderDamQuality(data, e.target.value);
     }
 
     function handleAnalysisViewModeChange(e) {
         Tables.setAnalysisViewMode(e.target.value);
-        Tables.renderWeeklyAnalysis(data, QUALITY_LIMITS, document.getElementById('parameterFilter').value);
+        Tables.renderWeeklyAnalysis(data, document.getElementById('parameterFilter').value);
     }
 
     function handleDistrictViewModeChange(e) {
         Tables.setDistrictViewMode(e.target.value);
-        Tables.renderDistrictAnalysis(data, QUALITY_LIMITS, document.getElementById('analysisDistrictFilter').value);
+        Tables.renderDistrictAnalysis(data, document.getElementById('analysisDistrictFilter').value);
     }
 
     function handleDamQualityViewModeChange(e) {
         Tables.setDamQualityViewMode(e.target.value);
-        Tables.renderDamQuality(data, QUALITY_LIMITS, document.getElementById('damQualityFilter').value);
+        Tables.renderDamQuality(data, document.getElementById('damQualityFilter').value);
     }
 
     /**
@@ -447,13 +406,6 @@ const App = (function() {
         return data;
     }
 
-    /**
-     * Get quality limits
-     */
-    function getQualityLimits() {
-        return QUALITY_LIMITS;
-    }
-
     // Initialize on DOM ready
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -465,7 +417,6 @@ const App = (function() {
         init,
         refreshData,
         clearCache: UI.clearCache,
-        getData,
-        getQualityLimits
+        getData
     };
 })();

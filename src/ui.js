@@ -199,13 +199,13 @@ const UI = (function() {
         const table = document.getElementById(tableId);
         if (!table) return;
 
-        const headers = table.querySelectorAll('th[data-sort]');
+        const headers = table.querySelectorAll('th[data-col]');
         let currentSort = { column: null, direction: 'asc' };
 
         headers.forEach(header => {
             header.style.cursor = 'pointer';
             header.addEventListener('click', () => {
-                const column = header.dataset.sort;
+                const column = header.dataset.col;
                 const direction = currentSort.column === column && currentSort.direction === 'asc' ? 'desc' : 'asc';
 
                 sortTable(table, column, direction);
@@ -233,16 +233,18 @@ const UI = (function() {
         const colIndex = parseInt(column);
 
         rows.sort((a, b) => {
-            const aVal = a.cells[colIndex]?.textContent.trim() || '';
-            const bVal = b.cells[colIndex]?.textContent.trim() || '';
+            const getValue = row => row.cells[colIndex]?.dataset.value ?? row.cells[colIndex]?.textContent.trim() ?? '';
+            const aVal = getValue(a);
+            const bVal = getValue(b);
 
-            // Try numeric comparison
-            const aNum = parseFloat(aVal.replace(/[^\d.-]/g, ''));
-            const bNum = parseFloat(bVal.replace(/[^\d.-]/g, ''));
+            // Numeric comparison, missing values always last
+            const aNum = Quality.parseValue(aVal)?.number;
+            const bNum = Quality.parseValue(bVal)?.number;
 
-            if (!isNaN(aNum) && !isNaN(bNum)) {
+            if (aNum !== undefined && bNum !== undefined) {
                 return direction === 'asc' ? aNum - bNum : bNum - aNum;
             }
+            if (!aVal || !bVal) return aVal ? -1 : bVal ? 1 : 0;
 
             // String comparison
             return direction === 'asc'

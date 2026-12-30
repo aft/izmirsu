@@ -274,9 +274,8 @@ const MapView = (function() {
     /**
      * Update water quality overlay
      * @param {Object} appData - Application data
-     * @param {Object} qualityLimits - Water quality limits
      */
-    function updateQualityOverlay(appData, qualityLimits) {
+    function updateQualityOverlay(appData) {
         if (!map) return;
 
         if (overlayLayer) {
@@ -287,80 +286,71 @@ const MapView = (function() {
         if (currentMapLayer !== 'quality') return;
 
         const districtData = appData.districtAnalysis;
-        let districts = Array.isArray(districtData) ? districtData : (districtData?.Ilceler || []);
+        const districts = Array.isArray(districtData) ? districtData : (districtData?.Ilceler || []);
 
-        if (!districts.length) return;
+        const points = (appData.weeklyAnalysis?.TumAnalizler || []).map(point => ({
+            lat: parseFloat(point.Enlem),
+            lng: parseFloat(point.Boylam),
+            title: point.NoktaTanimi,
+            date: point.analizSonuclari?.[0]?.SonucTarihi,
+            analyses: point.analizSonuclari || []
+        })).filter(point => !isNaN(point.lat) && !isNaN(point.lng));
 
-        const markers = [];
-        const bounds = [];
-
+        // The district points have no published coordinates: spread them around the district centre
         districts.forEach(district => {
             const coords = getDistrictCoords(district.IlceAdi);
             if (!coords) return;
 
-            const points = district.Noktalar || [];
-
-            points.forEach((point, idx) => {
-                const analyses = point.NoktaAnalizleri || [];
-                const quality = evaluateWaterQuality(analyses, qualityLimits);
-
-                const offsetLat = coords.lat + (idx * 0.008) - (points.length * 0.004);
-                const offsetLng = coords.lng + ((idx % 2) * 0.01) - 0.005;
-
-                const colors = {
-                    good: '#22c55e',
-                    warning: '#f59e0b',
-                    danger: '#ef4444',
-                    unknown: '#6b7280'
-                };
-                const color = colors[quality];
-
-                const marker = L.circleMarker([offsetLat, offsetLng], {
-                    radius: 10,
-                    fillColor: color,
-                    color: '#ffffff',
-                    weight: 2,
-                    opacity: 1,
-                    fillOpacity: 0.8
-                });
-
-                let popupContent = `<div style="min-width: 200px;">
-                    <strong>${Utils.escapeHtml(district.IlceAdi)}</strong><br>
-                    <span style="color: #a3a3a3; font-size: 11px;">${Utils.escapeHtml(point.Adres || I18n.t('dams.unknown'))}</span>
-                    <hr style="border-color: #333; margin: 8px 0;">`;
-
-                const keyParams = ['pH', 'Serbest Klor', 'Bulaniklik', 'Iletkenlik'];
-                analyses.forEach(a => {
-                    const isKey = keyParams.some(k => (a.ParametreAdi || '').includes(k));
-                    if (isKey || analyses.length <= 6) {
-                        const valueClass = getValueClass(a.ParametreAdi, a.ParametreDegeri, qualityLimits);
-                        const valueColor = valueClass === 'value-danger' ? '#ef4444' :
-                                          valueClass === 'value-warning' ? '#f59e0b' : '#22c55e';
-                        popupContent += `<div style="display: flex; justify-content: space-between; margin: 2px 0;">
-                            <span style="color: #a3a3a3;">${Utils.escapeHtml(Utils.translateParam(a.ParametreAdi))}</span>
-                            <span style="color: ${valueColor}; font-weight: 500;">${Utils.escapeHtml(Utils.translateValue(a.ParametreDegeri) || '-')} ${Utils.escapeHtml(Utils.translateUnit(a.Birim))}</span>
-                        </div>`;
-                    }
-                });
-
-                popupContent += `<div style="margin-top: 8px; font-size: 10px; color: #666;">
-                    ${Utils.formatDate(point.AnalizTarihi || district.AnalizTarihi)}
-                </div></div>`;
-
-                marker.bindPopup(popupContent);
-                markers.push(marker);
-                bounds.push([offsetLat, offsetLng]);
-            });
+            const districtPoints = district.Noktalar || [];
+            districtPoints.forEach((point, idx) => points.push({
+                lat: coords.lat + (idx * 0.008) - (districtPoints.length * 0.004),
+                lng: coords.lng + ((idx % 2) * 0.01) - 0.005,
+                title: district.IlceAdi,
+                subtitle: `${point.Adres || I18n.t('dams.unknown')} (${I18n.t('map.approximate')})`,
+                date: point.AnalizTarihi || district.AnalizTarihi,
+                analyses: point.NoktaAnalizleri || []
+            }));
         });
 
-        if (markers.length > 0) {
-            overlayLayer = L.layerGroup(markers).addTo(map);
-            updateLegend();
+        if (!points.length) return;
 
-            if (bounds.length > 0) {
-                map.fitBounds(bounds, { padding: [50, 50] });
-            }
-        }
+        const colors = { good: '#22c55e', warning: '#f59e0b', danger: '#ef4444', unknown: '#6b7280' };
+        const markers = points.map(point => L.circleMarker([point.lat, point.lng], {
+            radius: 8,
+            fillColor: colors[Quality.summarise(point.analyses).level],
+            color: '#ffffff',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.8
+        }).bindPopup(getQualityPopup(point, colors)));
+
+        overlayLayer = L.layerGroup(markers).addTo(map);
+        updateLegend();
+        map.fitBounds(points.map(point => [point.lat, point.lng]), { padding: [50, 50] });
+    }
+
+    /**
+     * Build the popup of a quality point: the values that need attention first
+     */
+    function getQualityPopup(point, colors) {
+        const summary = Quality.summarise(point.analyses);
+        const rows = Quality.sortBySeverity(point.analyses).slice(0, 8).map(a => {
+            const level = Quality.evaluate(a.ParametreDegeri, a.Standart);
+            return `<div style="display: flex; justify-content: space-between; gap: 12px; margin: 2px 0;">
+                <span style="color: #a3a3a3;">${Utils.escapeHtml(Utils.translateParam(a.ParametreAdi))}</span>
+                <span style="${level === 'unknown' ? '' : `color: ${colors[level]};`} font-weight: 500;">${Utils.escapeHtml(Utils.translateValue(a.ParametreDegeri) || '-')} ${Utils.escapeHtml(Utils.translateUnit(a.Birim))}</span>
+            </div>`;
+        });
+
+        return `<div style="min-width: 220px;">
+            <strong>${Utils.escapeHtml(point.title || I18n.t('dams.unknown'))}</strong><br>
+            ${point.subtitle ? `<span style="color: #a3a3a3; font-size: 11px;">${Utils.escapeHtml(point.subtitle)}</span><br>` : ''}
+            ${['danger', 'warning', 'good'].filter(level => summary[level]).map(level =>
+                `<span style="color: ${colors[level]}; font-size: 11px;">${summary[level]} ${I18n.t(`quality.${level}`)}</span>`).join('<br>')}
+            <hr style="border-color: #333; margin: 8px 0;">
+            ${rows.join('')}
+            <div style="margin-top: 8px; font-size: 10px; color: #a3a3a3;">${Utils.formatDate(point.date)}</div>
+        </div>`;
     }
 
     /**
@@ -460,62 +450,6 @@ const MapView = (function() {
         }
 
         animateFlowLines();
-    }
-
-    /**
-     * Evaluate water quality based on parameters
-     * @param {Array} analyses - Analysis data
-     * @param {Object} qualityLimits - Quality limit thresholds
-     * @returns {string} Quality level: 'good', 'warning', 'danger', 'unknown'
-     */
-    function evaluateWaterQuality(analyses, qualityLimits) {
-        if (!analyses || !analyses.length) return 'unknown';
-
-        let hasWarning = false;
-        let hasDanger = false;
-
-        for (const analysis of analyses) {
-            const paramName = analysis.ParametreAdi || '';
-            const value = parseFloat(analysis.ParametreDegeri);
-
-            if (isNaN(value)) continue;
-
-            const limit = qualityLimits[paramName];
-            if (limit) {
-                if (limit.max !== undefined && value > limit.max) {
-                    hasDanger = true;
-                } else if (limit.min !== undefined && value < limit.min) {
-                    hasWarning = true;
-                } else if (limit.max !== undefined && value > limit.max * 0.8) {
-                    hasWarning = true;
-                }
-            }
-        }
-
-        if (hasDanger) return 'danger';
-        if (hasWarning) return 'warning';
-        return 'good';
-    }
-
-    /**
-     * Get CSS class for value based on quality limits
-     * @param {string} paramName - Parameter name
-     * @param {*} value - Parameter value
-     * @param {Object} qualityLimits - Quality limit thresholds
-     * @returns {string} CSS class name
-     */
-    function getValueClass(paramName, value, qualityLimits) {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return '';
-
-        const limit = qualityLimits[paramName];
-        if (!limit) return '';
-
-        if (limit.max !== undefined && numValue > limit.max) return 'value-danger';
-        if (limit.min !== undefined && numValue < limit.min) return 'value-warning';
-        if (limit.max !== undefined && numValue > limit.max * 0.8) return 'value-warning';
-
-        return 'value-good';
     }
 
     /**
@@ -673,9 +607,8 @@ const MapView = (function() {
             }
         });
 
-        const qualityLimits = App.getQualityLimits();
         if (currentMapLayer === 'quality') {
-            updateQualityOverlay(appData, qualityLimits);
+            updateQualityOverlay(appData);
         } else if (currentMapLayer === 'flow') {
             updateFlowOverlay(appData);
         }

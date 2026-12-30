@@ -88,6 +88,11 @@ const I18n = (function() {
      * @returns {*} Value or undefined
      */
     function getNestedValue(obj, path) {
+        // Parameter names contain dots themselves, for example "params.E.coli"
+        const dot = path.indexOf('.');
+        const flat = obj?.[path.slice(0, dot)]?.[path.slice(dot + 1)];
+        if (flat !== undefined) return flat;
+
         return path.split('.').reduce((current, key) => {
             return current && current[key] !== undefined ? current[key] : undefined;
         }, obj);
@@ -100,6 +105,7 @@ const I18n = (function() {
      * @returns {string} Interpolated string
      */
     function interpolate(str, params) {
+        if (typeof str !== 'string') return str; // lists, such as time.months
         return str.replace(/\{(\w+)\}/g, (match, key) => {
             return params[key] !== undefined ? params[key] : match;
         });
